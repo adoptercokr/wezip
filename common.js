@@ -324,7 +324,7 @@ function initVisitorCounter() {
   // 사용자 화면 UI 렌더링은 중단하고 백그라운드 카운터 API 호출만 수행
   try {
     fetch('/api/counter?_t=' + Date.now()).catch(() => {});
-    fetch('https://adopter.co.kr/api/track?site=wezip', { mode: 'no-cors' }).catch(() => {});
+    fetch('https://adopter.co.kr/api/track?site=wezip&_t=' + Date.now(), { mode: 'no-cors' }).catch(() => {});
   } catch (e) {}
 }
 
