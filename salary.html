@@ -45,7 +45,7 @@
       "name": "2026 연봉 실수령액 계산기",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
-      "url": "https://wezip.co.kr/salary.html",
+      "url": "https://wezip.co.kr/salary",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -114,12 +114,11 @@
 </head>
 <body class="bg-slate-50 min-h-screen text-slate-800 antialiased flex flex-col justify-between">
 
-    <!-- 포털 최상단 슬림 바: 로고, 로고 우측 주메뉴(PC), 지원금 찾기(모바일 상시), 모바일 메뉴 토글 -->
+    <!-- 포털 최상단 슬림 바 -->
     <header class="bg-[#1E293B] text-white sticky top-0 z-50 shadow-md select-none">
-        <div class="max-w-6xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
-            <!-- 좌측: 로고 + 주메뉴 (PC에서는 한 줄로 로고 바로 오른쪽에 배치) -->
-            <div class="flex items-center gap-4 lg:gap-8 h-full">
-                <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group" aria-label="WE ZIP 홈으로 이동">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-4 lg:gap-7 h-full">
+                <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0 group" aria-label="WE ZIP 홈으로 이동">
                     <div class="w-10 h-10 rounded-xl bg-blue-600 group-hover:bg-blue-500 flex items-center justify-center text-white shadow-sm transition">
                         <svg class="svg-icon w-5 h-5 text-white stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 9.5L12 3l9 6.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-10z"></path>
@@ -132,13 +131,12 @@
                     </div>
                 </a>
 
-                <!-- PC 주메뉴 (로고 바로 오른쪽에 배치, 단일 가로행 유지 & whitespace-nowrap) -->
+                <!-- PC 주메뉴 (머니 매거진은 우측 끝 배치) -->
                 <nav class="hidden md:flex items-center gap-0.5 lg:gap-1 xl:gap-2 h-full text-xs lg:text-sm font-bold whitespace-nowrap">
-                    <a href="gov-finder.html" class="whitespace-nowrap shrink-0 px-2 lg:px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 border-slate-700 bg-slate-800/60 transition flex items-center gap-1 font-bold border">
+                    <a href="/gov-finder" class="whitespace-nowrap shrink-0 px-2 lg:px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 border-slate-700 bg-slate-800/60 transition flex items-center gap-1 font-bold border">
                         <svg class="svg-icon w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                         <span>지원금 찾기</span>
                     </a>
-                    <a href="blog.html" class="whitespace-nowrap shrink-0 px-2 lg:px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">머니 매거진</a>
 
                     <!-- 1. 급여·소득 -->
                     <div class="relative group h-full flex items-center">
@@ -148,25 +146,25 @@
                         </button>
                         <div class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 w-64 animate-in fade-in">
                             <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2 text-slate-800 text-sm font-medium">
-                                <a href="salary.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/salary" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span class="font-bold">연봉 계산기</span>
-                                    <span class="text-[11px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded font-bold">실수령액</span>
+                                    <span class="text-[11px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded font-bold">실수령액</span>
                                 </a>
-                                <a href="hourly-wage.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/hourly-wage" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>알바·최저시급 계산기</span>
-                                    <span class="text-[11px] text-slate-400">10,320원</span>
+                                    <span class="text-[11px] text-slate-500">10,320원</span>
                                 </a>
-                                <a href="unemployment.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/unemployment" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span class="font-bold">퇴사자 실업급여 계산기</span>
-                                    <span class="text-[11px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded font-bold">1일 68,100</span>
+                                    <span class="text-[11px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded font-bold">1일 68,100</span>
                                 </a>
-                                <a href="severance.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/severance" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>퇴직금 계산기</span>
-                                    <span class="text-[11px] text-slate-400">실수령액</span>
+                                    <span class="text-[11px] text-slate-500">퇴직소득세</span>
                                 </a>
-                                <a href="annual-leave.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/annual-leave" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>연차 일수·수당 계산기</span>
-                                    <span class="text-[11px] text-slate-400">미사용 수당</span>
+                                    <span class="text-[11px] text-slate-500">미사용 수당</span>
                                 </a>
                             </div>
                         </div>
@@ -180,17 +178,21 @@
                         </button>
                         <div class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 w-64 animate-in fade-in">
                             <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2 text-slate-800 text-sm font-medium">
-                                <a href="real-transfer-tax.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/real-transfer-tax" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span class="font-bold">내 집 양도세 계산기</span>
-                                    <span class="text-[11px] text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded font-semibold">12억 비과세</span>
+                                    <span class="text-[11px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded font-bold">12억 비과세</span>
                                 </a>
-                                <a href="real-loan.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
-                                    <span>버팀목 전세대출·HUG 조회</span>
-                                    <span class="text-[11px] text-slate-400">연 1.8%</span>
+                                <a href="/real-loan" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span>버팀목 전세대출 조회</span>
+                                    <span class="text-[11px] text-slate-500">연 1.8%</span>
                                 </a>
-                                <a href="real-estate.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/hug-guarantee" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span>HUG 전세보증보험 계산기</span>
+                                    <span class="text-[11px] text-slate-500">126% 룰</span>
+                                </a>
+                                <a href="/real-estate" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>부동산 복비·취득세 계산기</span>
-                                    <span class="text-[11px] text-slate-400">국토부 상한</span>
+                                    <span class="text-[11px] text-slate-500">국토부 상한</span>
                                 </a>
                             </div>
                         </div>
@@ -204,25 +206,25 @@
                         </button>
                         <div class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 w-64 animate-in fade-in">
                             <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2 text-slate-800 text-sm font-medium">
-                                <a href="gov-finder.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/gov-finder" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span class="font-bold text-blue-600">맞춤 지원금 & 정책 찾기</span>
-                                    <span class="text-[11px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded font-bold">통합 조회</span>
+                                    <span class="text-[11px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded font-bold">통합 조회</span>
                                 </a>
-                                <a href="gov-rent.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
-                                    <span class="font-bold">청년 지원 대상조회</span>
-                                    <span class="text-[11px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded font-bold">월 20만·24개월</span>
+                                <a href="/gov-rent" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span class="font-bold">청년월세 지원 대상조회</span>
+                                    <span class="text-[11px] text-slate-500">월 20만·24개월</span>
                                 </a>
-                                <a href="gov-parent.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
-                                    <span>부모급여·아동수당 대상조회</span>
-                                    <span class="text-[11px] text-slate-400">만 9세 확대</span>
+                                <a href="/gov-parent" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span>부모급여·아동수당 조회</span>
+                                    <span class="text-[11px] text-slate-500">만 9세 확대</span>
                                 </a>
-                                <a href="gov-subsidy.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
-                                    <span>근로장려금 수급 대상조회</span>
-                                    <span class="text-[11px] text-slate-400">최대 330만</span>
+                                <a href="/gov-subsidy" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span>근로장려금 수급 조회</span>
+                                    <span class="text-[11px] text-slate-500">최대 330만</span>
                                 </a>
-                                <a href="gov-median.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
-                                    <span>2026 복지 지원금 자격조회</span>
-                                    <span class="text-[11px] text-slate-400">중위소득</span>
+                                <a href="/gov-median" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                    <span>기준 중위소득 판정기</span>
+                                    <span class="text-[11px] text-slate-500">4대 급여</span>
                                 </a>
                             </div>
                         </div>
@@ -236,45 +238,44 @@
                         </button>
                         <div class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 w-64 animate-in fade-in">
                             <div class="bg-white rounded-xl shadow-xl border border-slate-200 py-2 text-slate-800 text-sm font-medium">
-                                <a href="loan-dsr.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/loan-dsr" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span class="font-bold">대출이자 & DSR 계산기</span>
-                                    <span class="text-[11px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded font-semibold">+1.50%p</span>
+                                    <span class="text-[11px] text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded font-bold">3단계</span>
                                 </a>
-                                <a href="savings.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/savings" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>예·적금 만기이자 계산기</span>
-                                    <span class="text-[11px] text-slate-400">비과세 비교</span>
+                                    <span class="text-[11px] text-slate-500">비과세 비교</span>
                                 </a>
-                                <a href="youth-leap.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/youth-leap" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>청년도약계좌 만기금 조회</span>
-                                    <span class="text-[11px] text-slate-400">기여금 매칭</span>
+                                    <span class="text-[11px] text-slate-500">기여금 매칭</span>
                                 </a>
-                                <a href="dutch-pay.html" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
+                                <a href="/dutch-pay" class="flex items-center justify-between px-4 py-2.5 hover:bg-slate-50 hover:text-blue-600 transition">
                                     <span>더치페이 N빵 계산기</span>
-                                    <span class="text-[11px] text-slate-400">카톡 1초</span>
+                                    <span class="text-[11px] text-slate-500">1초 정산</span>
                                 </a>
                             </div>
                         </div>
                     </div>
+
+                    <!-- 5. 머니 매거진 (최우측 별도 강조 메뉴) -->
+                    <a href="/blog" class="whitespace-nowrap shrink-0 px-2.5 lg:px-3 py-1.5 rounded-lg text-sky-300 bg-blue-950/80 border border-sky-400/40 hover:bg-blue-600 hover:text-white transition ml-1">머니 매거진</a>
                 </nav>
             </div>
 
             <!-- 우측 (PC): 2026 법령·지원금 기준 최신 업데이트 일자 배지 -->
             <div class="hidden md:flex items-center shrink-0">
-                <a href="gov-finder.html" title="2026 법령·지원금 DB 및 계산기 수식 최신 점검일" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-white transition whitespace-nowrap">
+                <a href="/about" title="위집 공공데이터 팩트체크 기준 및 운영 정보" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/90 hover:bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300 hover:text-white transition whitespace-nowrap">
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                    <span class="hidden lg:inline text-slate-400">2026 법령·지원금 기준</span>
+                    <span class="hidden lg:inline text-slate-400">법령·고시 점검</span>
                     <span class="hidden lg:inline text-slate-600">|</span>
-                    <span>업데이트 <strong class="font-bold text-white" data-wezip-updated>2026.12.01</strong></span>
+                    <span><strong class="font-bold text-white" data-wezip-updated>2026.12.05</strong></span>
                 </a>
             </div>
 
-            <!-- 우측 (모바일): '지원금 찾기' 상시 노출 + 업데이트 일자 + 햄버거 메뉴 버튼 -->
+            <!-- 우측 (모바일) -->
             <div class="flex items-center gap-1.5 md:hidden shrink-0">
-                <span class="hidden xs:inline-flex sm:inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-800/80 border border-slate-700/80 text-[10px] font-medium text-slate-300 whitespace-nowrap">
-                    <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                    <span data-wezip-updated>2026.12.01</span>
-                </span>
-                <a href="gov-finder.html" class="whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:text-white border-slate-700 transition flex items-center gap-1 font-bold text-xs border">
+                <a href="/gov-finder" class="whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:text-white border-slate-700 transition flex items-center gap-1 font-bold text-xs border">
                     <svg class="svg-icon w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <span>지원금 찾기</span>
                 </a>
@@ -288,77 +289,63 @@
             </div>
         </div>
 
-        <!-- 모바일 상시 노출 최상단 주메뉴 바 (md 미만에서만 표시) -->
+        <!-- 모바일 상시 노출 주메뉴 바 (머니 매거진 맨 뒤 배치) -->
         <nav aria-label="모바일 주요 메뉴" class="md:hidden border-t border-slate-800/90 bg-[#172033]">
-            <div class="max-w-6xl mx-auto px-3 py-2 flex items-center justify-between sm:justify-start gap-1.5 overflow-x-auto whitespace-nowrap text-[13px] font-bold [&::-webkit-scrollbar]:hidden" style="scrollbar-width: none; -ms-overflow-style: none;">
-                <a href="blog.html" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">머니 매거진</a>
-                <a href="salary.html" class="shrink-0 px-2.5 py-1.5 rounded-lg text-white bg-slate-800 transition">급여·소득</a>
-                <a href="real-transfer-tax.html" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">부동산</a>
-                <a href="gov-median.html" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">복지·지원</a>
-                <a href="loan-dsr.html" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">대출·금융</a>
-                <span class="sm:hidden shrink-0 ml-auto pl-2 text-[10px] font-medium text-slate-400 flex items-center gap-1">
-                    <span class="w-1 h-1 rounded-full bg-blue-400"></span>
-                    <span>기준 <strong class="text-slate-200 font-semibold" data-wezip-updated>2026.12.01</strong></span>
-                </span>
+            <div class="max-w-7xl mx-auto px-3 py-2 flex items-center justify-between sm:justify-start gap-1.5 overflow-x-auto whitespace-nowrap text-[13px] font-bold [&::-webkit-scrollbar]:hidden" style="scrollbar-width: none; -ms-overflow-style: none;">
+                <a href="/salary" class="shrink-0 px-2.5 py-1.5 rounded-lg text-white bg-slate-800 transition">급여·소득</a>
+                <a href="/real-transfer-tax" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">부동산</a>
+                <a href="/gov-median" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">복지·지원</a>
+                <a href="/loan-dsr" class="shrink-0 px-2.5 py-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition">대출·금융</a>
+                <a href="/blog" class="shrink-0 px-2.5 py-1.5 rounded-lg text-sky-300 bg-blue-950/80 border border-sky-400/40 hover:bg-blue-600 hover:text-white transition">머니 매거진</a>
             </div>
         </nav>
 
-        <!-- 모바일 전용 반응형 드롭다운 메뉴 -->
+        <!-- 모바일 드롭다운 메뉴 -->
         <div id="mobileNavMenu" class="hidden md:hidden bg-[#0F172A] border-t border-slate-800 px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto animate-in slide-in-from-top duration-200">
-            <!-- 핵심 빠른 링크 -->
-            <div class="grid grid-cols-2 gap-2 pb-3 border-b border-slate-800">
-                <a href="gov-finder.html" class="p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5">
-                    <svg class="svg-icon w-3.5 h-3.5 text-slate-300" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <span>지원금 찾기</span>
-                </a>
-                <a href="blog.html" class="p-2.5 rounded-lg bg-blue-950/80 border border-blue-500/40 text-blue-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5">
-                    <svg class="svg-icon w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                    <span>머니 매거진</span>
-                </a>
-            </div>
-
-            <!-- 급여·소득 -->
             <div>
                 <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">급여·소득</div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                    <a href="salary.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">연봉 계산기</a>
-                    <a href="hourly-wage.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">알바·시급</a>
-                    <a href="unemployment.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">퇴사자 실업급여</a>
-                    <a href="severance.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">퇴직금 계산기</a>
-                    <a href="annual-leave.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition col-span-2">연차 일수·수당</a>
+                    <a href="/salary" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">연봉 계산기</a>
+                    <a href="/hourly-wage" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">알바·시급</a>
+                    <a href="/unemployment" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">퇴사자 실업급여</a>
+                    <a href="/severance" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">퇴직금 계산기</a>
+                    <a href="/annual-leave" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition col-span-2">연차 일수·수당</a>
                 </div>
             </div>
-
-            <!-- 부동산·주거 -->
             <div>
                 <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">부동산·주거</div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                    <a href="real-transfer-tax.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">내 집 양도세</a>
-                    <a href="real-loan.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">버팀목 전세대출</a>
-                    <a href="real-estate.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition col-span-2">부동산 복비·취득세</a>
+                    <a href="/real-transfer-tax" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">내 집 양도세</a>
+                    <a href="/real-loan" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">버팀목 전세대출</a>
+                    <a href="/hug-guarantee" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">HUG 전세보증보험</a>
+                    <a href="/real-estate" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">부동산 복비·취득세</a>
                 </div>
             </div>
-
-            <!-- 정부지원·복지 -->
             <div>
                 <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">정부지원·복지</div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                    <a href="gov-rent.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">청년 지원 대상조회</a>
-                    <a href="gov-parent.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">부모급여·아동수당</a>
-                    <a href="gov-subsidy.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">근로장려금 조회</a>
-                    <a href="gov-median.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">복지 지원금 자격</a>
+                    <a href="/gov-rent" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">청년월세 지원조회</a>
+                    <a href="/gov-parent" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">부모급여·아동수당</a>
+                    <a href="/gov-subsidy" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">근로장려금 조회</a>
+                    <a href="/gov-median" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">기준 중위소득</a>
                 </div>
             </div>
-
-            <!-- 대출·금융 -->
             <div>
                 <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">대출·금융</div>
                 <div class="grid grid-cols-2 gap-2 text-xs">
-                    <a href="loan-dsr.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">대출이자 & DSR</a>
-                    <a href="savings.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">예·적금 만기이자</a>
-                    <a href="youth-leap.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">청년도약계좌</a>
-                    <a href="dutch-pay.html" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">더치페이 N빵</a>
+                    <a href="/loan-dsr" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-bold transition">대출이자 & DSR</a>
+                    <a href="/savings" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">예·적금 만기이자</a>
+                    <a href="/youth-leap" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">청년도약계좌</a>
+                    <a href="/dutch-pay" class="p-2.5 rounded-lg bg-slate-800/80 hover:bg-blue-600 hover:text-white font-medium transition">더치페이 N빵</a>
                 </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                <a href="/gov-finder" class="p-2.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                    <span>지원금 찾기</span>
+                </a>
+                <a href="/blog" class="p-2.5 rounded-lg bg-blue-950/80 border border-sky-400/40 text-sky-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5">
+                    <span>머니 매거진</span>
+                </a>
             </div>
         </div>
     </header>
@@ -370,40 +357,40 @@
                 <span class="hidden sm:inline">빠른 계산기:</span>
                 <span class="sm:hidden">계산기:</span>
             </span>
-            <a href="salary.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/salary" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">₩</span><span>연봉·월급</span>
             </a>
-            <a href="hourly-wage.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/hourly-wage" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">시급</span><span>알바비·주휴수당</span>
             </a>
-            <a href="unemployment.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/unemployment" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">실업</span><span>실업급여</span>
             </a>
-            <a href="severance.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/severance" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">퇴직</span><span>퇴직금</span>
             </a>
-            <a href="loan-dsr.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/loan-dsr" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">%</span><span>대출이자 & DSR</span>
             </a>
-            <a href="real-transfer-tax.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/real-transfer-tax" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">양도</span><span>양도소득세 12억</span>
             </a>
-            <a href="real-estate.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/real-estate" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">복비</span><span>부동산 복비·취득세</span>
             </a>
-            <a href="real-loan.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/real-loan" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">전세</span><span>버팀목 전세대출</span>
             </a>
-            <a href="gov-median.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/gov-median" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">중위</span><span>기준 중위소득</span>
             </a>
-            <a href="savings.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/savings" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">이자</span><span>예·적금 만기이자</span>
             </a>
-            <a href="gov-rent.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/gov-rent" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">월세</span><span>청년월세 특별지원</span>
             </a>
-            <a href="annual-leave.html" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+            <a href="/annual-leave" class="shrink-0 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
                 <span class="w-4 h-4 rounded bg-slate-200 text-slate-700 text-[10px] font-black flex items-center justify-center">연차</span><span>연차일수 & 수당</span>
             </a>
         </div>
@@ -640,140 +627,140 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 font-medium">
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-2400.html" class="text-blue-600 hover:underline">2,400만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(2400)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 2,400만 원 실수령액 즉시 계산">2,400만 원</button></td>
                             <td class="p-2.5">2,000,000원</td>
                             <td class="p-2.5 text-rose-600">198,310원</td>
                             <td class="p-2.5 text-blue-600 font-bold">1,801,690원</td>
                             <td class="p-2.5">90.1%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-2800.html" class="text-blue-600 hover:underline">2,800만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(2800)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 2,800만 원 실수령액 즉시 계산">2,800만 원</button></td>
                             <td class="p-2.5">2,333,333원</td>
                             <td class="p-2.5 text-rose-600">238,130원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,095,203원</td>
                             <td class="p-2.5">89.8%</td>
                         </tr>
                         <tr class="hover:bg-blue-50/70 bg-blue-50/30">
-                            <td class="p-2.5 font-bold text-blue-950"><a href="salary-3000.html" class="text-blue-700 hover:underline font-extrabold">3,000만 원 (3천만원)</a> <span class="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">대표검색</span></td>
+                            <td class="p-2.5 font-bold text-blue-950"><button type="button" onclick="applyQuickSalary(3000)" class="text-blue-700 hover:underline font-extrabold cursor-pointer text-left" title="클릭 시 3,000만 원 (3천만원) 실수령액 즉시 계산">3,000만 원 (3천만원)</button> <span class="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">대표검색</span></td>
                             <td class="p-2.5">2,500,000원</td>
                             <td class="p-2.5 text-rose-600">258,150원</td>
                             <td class="p-2.5 text-blue-700 font-extrabold">2,241,850원</td>
                             <td class="p-2.5 font-bold">89.7%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-3200.html" class="text-blue-600 hover:underline">3,200만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(3200)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 3,200만 원 실수령액 즉시 계산">3,200만 원</button></td>
                             <td class="p-2.5">2,666,666원</td>
                             <td class="p-2.5 text-rose-600">283,650원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,383,016원</td>
                             <td class="p-2.5">89.4%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-3500.html" class="text-blue-600 hover:underline">3,500만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(3500)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 3,500만 원 실수령액 즉시 계산">3,500만 원</button></td>
                             <td class="p-2.5">2,916,666원</td>
                             <td class="p-2.5 text-rose-600">332,450원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,584,216원</td>
                             <td class="p-2.5">88.6%</td>
                         </tr>
                         <tr class="hover:bg-blue-50/60 bg-blue-50/20">
-                            <td class="p-2.5 font-bold text-blue-900"><a href="salary-3700.html" class="text-blue-600 hover:underline">3,700만 원</a> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
+                            <td class="p-2.5 font-bold text-blue-900"><button type="button" onclick="applyQuickSalary(3700)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 3,700만 원 실수령액 즉시 계산">3,700만 원</button> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
                             <td class="p-2.5">3,083,333원</td>
                             <td class="p-2.5 text-rose-600">369,340원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,713,993원</td>
                             <td class="p-2.5">88.0%</td>
                         </tr>
                         <tr class="hover:bg-blue-50/60 bg-blue-50/20">
-                            <td class="p-2.5 font-bold text-blue-900"><a href="salary-3800.html" class="text-blue-600 hover:underline">3,800만 원</a> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
+                            <td class="p-2.5 font-bold text-blue-900"><button type="button" onclick="applyQuickSalary(3800)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 3,800만 원 실수령액 즉시 계산">3,800만 원</button> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
                             <td class="p-2.5">3,166,666원</td>
                             <td class="p-2.5 text-rose-600">387,780원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,778,886원</td>
                             <td class="p-2.5">87.8%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-4000.html" class="text-blue-600 hover:underline">4,000만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(4000)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 4,000만 원 실수령액 즉시 계산">4,000만 원</button></td>
                             <td class="p-2.5">3,333,333원</td>
                             <td class="p-2.5 text-rose-600">424,670원</td>
                             <td class="p-2.5 text-blue-600 font-bold">2,908,663원</td>
                             <td class="p-2.5">87.3%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-4200.html" class="text-blue-600 hover:underline">4,200만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(4200)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 4,200만 원 실수령액 즉시 계산">4,200만 원</button></td>
                             <td class="p-2.5">3,500,000원</td>
                             <td class="p-2.5 text-rose-600">461,570원</td>
                             <td class="p-2.5 text-blue-600 font-bold">3,038,430원</td>
                             <td class="p-2.5">86.8%</td>
                         </tr>
                         <tr class="hover:bg-blue-50/70 bg-blue-50/30">
-                            <td class="p-2.5 font-bold text-blue-950"><a href="salary-4400.html" class="text-blue-700 hover:underline font-extrabold">4,400만 원</a> <span class="text-[10px] bg-blue-200 text-blue-900 px-1.5 py-0.5 rounded font-extrabold">최다검색</span></td>
+                            <td class="p-2.5 font-bold text-blue-950"><button type="button" onclick="applyQuickSalary(4400)" class="text-blue-700 hover:underline font-extrabold cursor-pointer text-left" title="클릭 시 4,400만 원 실수령액 즉시 계산">4,400만 원</button> <span class="text-[10px] bg-blue-200 text-blue-900 px-1.5 py-0.5 rounded font-extrabold">최다검색</span></td>
                             <td class="p-2.5">3,666,666원</td>
                             <td class="p-2.5 text-rose-600">498,440원</td>
                             <td class="p-2.5 text-blue-700 font-extrabold">3,168,226원</td>
                             <td class="p-2.5 font-bold">86.4%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-4500.html" class="text-blue-600 hover:underline">4,500만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(4500)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 4,500만 원 실수령액 즉시 계산">4,500만 원</button></td>
                             <td class="p-2.5">3,750,000원</td>
                             <td class="p-2.5 text-rose-600">516,890원</td>
                             <td class="p-2.5 text-blue-600 font-bold">3,233,110원</td>
                             <td class="p-2.5">86.2%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-4800.html" class="text-blue-600 hover:underline">4,800만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(4800)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 4,800만 원 실수령액 즉시 계산">4,800만 원</button></td>
                             <td class="p-2.5">4,000,000원</td>
                             <td class="p-2.5 text-rose-600">573,070원</td>
                             <td class="p-2.5 text-blue-600 font-bold">3,426,930원</td>
                             <td class="p-2.5">85.7%</td>
                         </tr>
                         <tr class="hover:bg-slate-50 bg-blue-50/30">
-                            <td class="p-2.5 font-bold text-blue-900"><a href="salary-5000.html" class="text-blue-600 hover:underline font-bold">5,000만 원</a></td>
+                            <td class="p-2.5 font-bold text-blue-900"><button type="button" onclick="applyQuickSalary(5000)" class="text-blue-600 hover:underline font-bold cursor-pointer text-left" title="클릭 시 5,000만 원 실수령액 즉시 계산">5,000만 원</button></td>
                             <td class="p-2.5">4,166,666원</td>
                             <td class="p-2.5 text-rose-600">612,690원</td>
                             <td class="p-2.5 text-blue-600 font-bold">3,553,976원</td>
                             <td class="p-2.5">85.3%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-5500.html" class="text-blue-600 hover:underline">5,500만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(5500)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 5,500만 원 실수령액 즉시 계산">5,500만 원</button></td>
                             <td class="p-2.5">4,583,333원</td>
                             <td class="p-2.5 text-rose-600">711,780원</td>
                             <td class="p-2.5 text-blue-600 font-bold">3,871,553원</td>
                             <td class="p-2.5">84.5%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-6000.html" class="text-blue-600 hover:underline">6,000만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(6000)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 6,000만 원 실수령액 즉시 계산">6,000만 원</button></td>
                             <td class="p-2.5">5,000,000원</td>
                             <td class="p-2.5 text-rose-600">810,900원</td>
                             <td class="p-2.5 text-blue-600 font-bold">4,189,100원</td>
                             <td class="p-2.5">83.8%</td>
                         </tr>
                         <tr class="hover:bg-purple-50/70 bg-purple-50/20">
-                            <td class="p-2.5 font-bold text-purple-950"><a href="salary-6700.html" class="text-purple-700 hover:underline font-bold">6,700만 원</a> <span class="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-bold">세후 460만</span></td>
+                            <td class="p-2.5 font-bold text-purple-950"><button type="button" onclick="applyQuickSalary(6700)" class="text-purple-700 hover:underline font-bold cursor-pointer text-left" title="클릭 시 6,700만 원 실수령액 즉시 계산">6,700만 원</button> <span class="text-[10px] bg-purple-100 text-purple-800 px-1.5 py-0.5 rounded font-bold">세후 460만</span></td>
                             <td class="p-2.5">5,583,333원</td>
                             <td class="p-2.5 text-rose-600">949,620원</td>
                             <td class="p-2.5 text-blue-700 font-extrabold">4,633,713원</td>
                             <td class="p-2.5 font-bold">83.0%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-7000.html" class="text-blue-600 hover:underline">7,000만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(7000)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 7,000만 원 실수령액 즉시 계산">7,000만 원</button></td>
                             <td class="p-2.5">5,833,333원</td>
                             <td class="p-2.5 text-rose-600">1,009,070원</td>
                             <td class="p-2.5 text-blue-600 font-bold">4,824,263원</td>
                             <td class="p-2.5">82.7%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-8000.html" class="text-blue-600 hover:underline font-bold">8,000만 원</a> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(8000)" class="text-blue-600 hover:underline font-bold cursor-pointer text-left" title="클릭 시 8,000만 원 실수령액 즉시 계산">8,000만 원</button> <span class="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-bold">인기검색</span></td>
                             <td class="p-2.5">6,666,666원</td>
                             <td class="p-2.5 text-rose-600">1,237,610원</td>
                             <td class="p-2.5 text-blue-600 font-bold">5,429,056원</td>
                             <td class="p-2.5">81.4%</td>
                         </tr>
                         <tr class="hover:bg-slate-50">
-                            <td class="p-2.5 font-bold"><a href="salary-9000.html" class="text-blue-600 hover:underline">9,000만 원</a></td>
+                            <td class="p-2.5 font-bold"><button type="button" onclick="applyQuickSalary(9000)" class="text-blue-600 hover:underline cursor-pointer text-left" title="클릭 시 9,000만 원 실수령액 즉시 계산">9,000만 원</button></td>
                             <td class="p-2.5">7,500,000원</td>
                             <td class="p-2.5 text-rose-600">1,477,040원</td>
                             <td class="p-2.5 text-blue-600 font-bold">6,022,960원</td>
                             <td class="p-2.5">80.3%</td>
                         </tr>
                         <tr class="hover:bg-slate-50 bg-slate-100/50">
-                            <td class="p-2.5 font-bold text-slate-900"><a href="salary-10000.html" class="text-blue-600 hover:underline font-extrabold">1억 원</a></td>
+                            <td class="p-2.5 font-bold text-slate-900"><button type="button" onclick="applyQuickSalary(10000)" class="text-blue-600 hover:underline font-extrabold cursor-pointer text-left" title="클릭 시 1억 원 실수령액 즉시 계산">1억 원</button></td>
                             <td class="p-2.5">8,333,333원</td>
                             <td class="p-2.5 text-rose-600">1,716,460원</td>
                             <td class="p-2.5 text-blue-600 font-extrabold">6,616,873원</td>
@@ -868,75 +855,75 @@
                     <span class="text-[11px] text-slate-400">식대 20만 비과세 · 부양가족별 세액 반영</span>
                 </div>
                 <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-1.5">
-                                        <a href="salary-2400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,400만</a>
-                    <a href="salary-2500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,500만</a>
-                    <a href="salary-2600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,600만</a>
-                    <a href="salary-2700.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,700만</a>
-                    <a href="salary-2800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,800만</a>
-                    <a href="salary-2900.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2,900만</a>
-                    <a href="salary-3000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,000만</a>
-                    <a href="salary-3100.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,100만</a>
-                    <a href="salary-3200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,200만</a>
-                    <a href="salary-3300.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,300만</a>
-                    <a href="salary-3400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,400만</a>
-                    <a href="salary-3500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,500만</a>
-                    <a href="salary-3600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,600만</a>
-                    <a href="salary-3700.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,700만</a>
-                    <a href="salary-3800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,800만</a>
-                    <a href="salary-3900.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 3,900만</a>
-                    <a href="salary-4000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,000만</a>
-                    <a href="salary-4100.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,100만</a>
-                    <a href="salary-4200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,200만</a>
-                    <a href="salary-4300.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,300만</a>
-                    <a href="salary-4400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,400만</a>
-                    <a href="salary-4500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,500만</a>
-                    <a href="salary-4600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,600만</a>
-                    <a href="salary-4700.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,700만</a>
-                    <a href="salary-4800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,800만</a>
-                    <a href="salary-4900.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 4,900만</a>
-                    <a href="salary-5000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,000만</a>
-                    <a href="salary-5100.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,100만</a>
-                    <a href="salary-5200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,200만</a>
-                    <a href="salary-5300.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,300만</a>
-                    <a href="salary-5400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,400만</a>
-                    <a href="salary-5500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,500만</a>
-                    <a href="salary-5600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,600만</a>
-                    <a href="salary-5700.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,700만</a>
-                    <a href="salary-5800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,800만</a>
-                    <a href="salary-5900.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 5,900만</a>
-                    <a href="salary-6000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,000만</a>
-                    <a href="salary-6200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,200만</a>
-                    <a href="salary-6400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,400만</a>
-                    <a href="salary-6500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,500만</a>
-                    <a href="salary-6600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,600만</a>
-                    <a href="salary-6800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 6,800만</a>
-                    <a href="salary-7000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,000만</a>
-                    <a href="salary-7200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,200만</a>
-                    <a href="salary-7400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,400만</a>
-                    <a href="salary-7500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,500만</a>
-                    <a href="salary-7600.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,600만</a>
-                    <a href="salary-7800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 7,800만</a>
-                    <a href="salary-8000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 8,000만</a>
-                    <a href="salary-8200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 8,200만</a>
-                    <a href="salary-8400.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 8,400만</a>
-                    <a href="salary-8500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 8,500만</a>
-                    <a href="salary-8800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 8,800만</a>
-                    <a href="salary-9000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 9,000만</a>
-                    <a href="salary-9200.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 9,200만</a>
-                    <a href="salary-9500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 9,500만</a>
-                    <a href="salary-9800.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 9,800만</a>
-                    <a href="salary-10000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억</a>
-                    <a href="salary-10500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 500만</a>
-                    <a href="salary-11000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 1,000만</a>
-                    <a href="salary-11500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 1,500만</a>
-                    <a href="salary-12000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 2,000만</a>
-                    <a href="salary-12500.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 2,500만</a>
-                    <a href="salary-13000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 3,000만</a>
-                    <a href="salary-14000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 4,000만</a>
-                    <a href="salary-15000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 5,000만</a>
-                    <a href="salary-16000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 6,000만</a>
-                    <a href="salary-18000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 1억 8,000만</a>
-                    <a href="salary-20000.html" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center">연봉 2억</a>
+                                        <button type="button" onclick="applyQuickSalary(2400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,400만 실수령액 즉시 계산">연봉 2,400만</button>
+                    <button type="button" onclick="applyQuickSalary(2500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,500만 실수령액 즉시 계산">연봉 2,500만</button>
+                    <button type="button" onclick="applyQuickSalary(2600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,600만 실수령액 즉시 계산">연봉 2,600만</button>
+                    <button type="button" onclick="applyQuickSalary(2700)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,700만 실수령액 즉시 계산">연봉 2,700만</button>
+                    <button type="button" onclick="applyQuickSalary(2800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,800만 실수령액 즉시 계산">연봉 2,800만</button>
+                    <button type="button" onclick="applyQuickSalary(2900)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2,900만 실수령액 즉시 계산">연봉 2,900만</button>
+                    <button type="button" onclick="applyQuickSalary(3000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,000만 실수령액 즉시 계산">연봉 3,000만</button>
+                    <button type="button" onclick="applyQuickSalary(3100)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,100만 실수령액 즉시 계산">연봉 3,100만</button>
+                    <button type="button" onclick="applyQuickSalary(3200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,200만 실수령액 즉시 계산">연봉 3,200만</button>
+                    <button type="button" onclick="applyQuickSalary(3300)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,300만 실수령액 즉시 계산">연봉 3,300만</button>
+                    <button type="button" onclick="applyQuickSalary(3400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,400만 실수령액 즉시 계산">연봉 3,400만</button>
+                    <button type="button" onclick="applyQuickSalary(3500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,500만 실수령액 즉시 계산">연봉 3,500만</button>
+                    <button type="button" onclick="applyQuickSalary(3600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,600만 실수령액 즉시 계산">연봉 3,600만</button>
+                    <button type="button" onclick="applyQuickSalary(3700)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,700만 실수령액 즉시 계산">연봉 3,700만</button>
+                    <button type="button" onclick="applyQuickSalary(3800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,800만 실수령액 즉시 계산">연봉 3,800만</button>
+                    <button type="button" onclick="applyQuickSalary(3900)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 3,900만 실수령액 즉시 계산">연봉 3,900만</button>
+                    <button type="button" onclick="applyQuickSalary(4000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,000만 실수령액 즉시 계산">연봉 4,000만</button>
+                    <button type="button" onclick="applyQuickSalary(4100)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,100만 실수령액 즉시 계산">연봉 4,100만</button>
+                    <button type="button" onclick="applyQuickSalary(4200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,200만 실수령액 즉시 계산">연봉 4,200만</button>
+                    <button type="button" onclick="applyQuickSalary(4300)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,300만 실수령액 즉시 계산">연봉 4,300만</button>
+                    <button type="button" onclick="applyQuickSalary(4400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,400만 실수령액 즉시 계산">연봉 4,400만</button>
+                    <button type="button" onclick="applyQuickSalary(4500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,500만 실수령액 즉시 계산">연봉 4,500만</button>
+                    <button type="button" onclick="applyQuickSalary(4600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,600만 실수령액 즉시 계산">연봉 4,600만</button>
+                    <button type="button" onclick="applyQuickSalary(4700)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,700만 실수령액 즉시 계산">연봉 4,700만</button>
+                    <button type="button" onclick="applyQuickSalary(4800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,800만 실수령액 즉시 계산">연봉 4,800만</button>
+                    <button type="button" onclick="applyQuickSalary(4900)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 4,900만 실수령액 즉시 계산">연봉 4,900만</button>
+                    <button type="button" onclick="applyQuickSalary(5000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,000만 실수령액 즉시 계산">연봉 5,000만</button>
+                    <button type="button" onclick="applyQuickSalary(5100)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,100만 실수령액 즉시 계산">연봉 5,100만</button>
+                    <button type="button" onclick="applyQuickSalary(5200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,200만 실수령액 즉시 계산">연봉 5,200만</button>
+                    <button type="button" onclick="applyQuickSalary(5300)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,300만 실수령액 즉시 계산">연봉 5,300만</button>
+                    <button type="button" onclick="applyQuickSalary(5400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,400만 실수령액 즉시 계산">연봉 5,400만</button>
+                    <button type="button" onclick="applyQuickSalary(5500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,500만 실수령액 즉시 계산">연봉 5,500만</button>
+                    <button type="button" onclick="applyQuickSalary(5600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,600만 실수령액 즉시 계산">연봉 5,600만</button>
+                    <button type="button" onclick="applyQuickSalary(5700)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,700만 실수령액 즉시 계산">연봉 5,700만</button>
+                    <button type="button" onclick="applyQuickSalary(5800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,800만 실수령액 즉시 계산">연봉 5,800만</button>
+                    <button type="button" onclick="applyQuickSalary(5900)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 5,900만 실수령액 즉시 계산">연봉 5,900만</button>
+                    <button type="button" onclick="applyQuickSalary(6000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,000만 실수령액 즉시 계산">연봉 6,000만</button>
+                    <button type="button" onclick="applyQuickSalary(6200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,200만 실수령액 즉시 계산">연봉 6,200만</button>
+                    <button type="button" onclick="applyQuickSalary(6400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,400만 실수령액 즉시 계산">연봉 6,400만</button>
+                    <button type="button" onclick="applyQuickSalary(6500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,500만 실수령액 즉시 계산">연봉 6,500만</button>
+                    <button type="button" onclick="applyQuickSalary(6600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,600만 실수령액 즉시 계산">연봉 6,600만</button>
+                    <button type="button" onclick="applyQuickSalary(6800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 6,800만 실수령액 즉시 계산">연봉 6,800만</button>
+                    <button type="button" onclick="applyQuickSalary(7000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,000만 실수령액 즉시 계산">연봉 7,000만</button>
+                    <button type="button" onclick="applyQuickSalary(7200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,200만 실수령액 즉시 계산">연봉 7,200만</button>
+                    <button type="button" onclick="applyQuickSalary(7400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,400만 실수령액 즉시 계산">연봉 7,400만</button>
+                    <button type="button" onclick="applyQuickSalary(7500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,500만 실수령액 즉시 계산">연봉 7,500만</button>
+                    <button type="button" onclick="applyQuickSalary(7600)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,600만 실수령액 즉시 계산">연봉 7,600만</button>
+                    <button type="button" onclick="applyQuickSalary(7800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 7,800만 실수령액 즉시 계산">연봉 7,800만</button>
+                    <button type="button" onclick="applyQuickSalary(8000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 8,000만 실수령액 즉시 계산">연봉 8,000만</button>
+                    <button type="button" onclick="applyQuickSalary(8200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 8,200만 실수령액 즉시 계산">연봉 8,200만</button>
+                    <button type="button" onclick="applyQuickSalary(8400)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 8,400만 실수령액 즉시 계산">연봉 8,400만</button>
+                    <button type="button" onclick="applyQuickSalary(8500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 8,500만 실수령액 즉시 계산">연봉 8,500만</button>
+                    <button type="button" onclick="applyQuickSalary(8800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 8,800만 실수령액 즉시 계산">연봉 8,800만</button>
+                    <button type="button" onclick="applyQuickSalary(9000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 9,000만 실수령액 즉시 계산">연봉 9,000만</button>
+                    <button type="button" onclick="applyQuickSalary(9200)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 9,200만 실수령액 즉시 계산">연봉 9,200만</button>
+                    <button type="button" onclick="applyQuickSalary(9500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 9,500만 실수령액 즉시 계산">연봉 9,500만</button>
+                    <button type="button" onclick="applyQuickSalary(9800)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 9,800만 실수령액 즉시 계산">연봉 9,800만</button>
+                    <button type="button" onclick="applyQuickSalary(10000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 실수령액 즉시 계산">연봉 1억</button>
+                    <button type="button" onclick="applyQuickSalary(10500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 500만 실수령액 즉시 계산">연봉 1억 500만</button>
+                    <button type="button" onclick="applyQuickSalary(11000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 1,000만 실수령액 즉시 계산">연봉 1억 1,000만</button>
+                    <button type="button" onclick="applyQuickSalary(11500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 1,500만 실수령액 즉시 계산">연봉 1억 1,500만</button>
+                    <button type="button" onclick="applyQuickSalary(12000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 2,000만 실수령액 즉시 계산">연봉 1억 2,000만</button>
+                    <button type="button" onclick="applyQuickSalary(12500)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 2,500만 실수령액 즉시 계산">연봉 1억 2,500만</button>
+                    <button type="button" onclick="applyQuickSalary(13000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 3,000만 실수령액 즉시 계산">연봉 1억 3,000만</button>
+                    <button type="button" onclick="applyQuickSalary(14000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 4,000만 실수령액 즉시 계산">연봉 1억 4,000만</button>
+                    <button type="button" onclick="applyQuickSalary(15000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 5,000만 실수령액 즉시 계산">연봉 1억 5,000만</button>
+                    <button type="button" onclick="applyQuickSalary(16000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 6,000만 실수령액 즉시 계산">연봉 1억 6,000만</button>
+                    <button type="button" onclick="applyQuickSalary(18000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 1억 8,000만 실수령액 즉시 계산">연봉 1억 8,000만</button>
+                    <button type="button" onclick="applyQuickSalary(20000)" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition text-center cursor-pointer text-left" title="클릭 시 연봉 2억 실수령액 즉시 계산">연봉 2억</button>
                 </div>
             </div>
 
@@ -1164,7 +1151,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 lg:gap-5">
                 <!-- 연봉·월급 계산기 -->
-                <a href="salary.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/salary" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">급여·소득</span>
@@ -1181,7 +1168,7 @@
                     </div>
                 </a>
                 <!-- 알바비·주휴수당 계산기 -->
-                <a href="hourly-wage.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/hourly-wage" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">알바·시급</span>
@@ -1198,7 +1185,7 @@
                     </div>
                 </a>
                 <!-- 실업급여 계산기 -->
-                <a href="unemployment.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/unemployment" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">퇴사·구직</span>
@@ -1215,7 +1202,7 @@
                     </div>
                 </a>
                 <!-- 퇴직금 계산기 -->
-                <a href="severance.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/severance" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">이직·정산</span>
@@ -1232,7 +1219,7 @@
                     </div>
                 </a>
                 <!-- 대출이자 & DSR 계산기 -->
-                <a href="loan-dsr.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/loan-dsr" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">대출·금융</span>
@@ -1249,7 +1236,7 @@
                     </div>
                 </a>
                 <!-- 양도소득세 12억 계산기 -->
-                <a href="real-transfer-tax.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/real-transfer-tax" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">부동산·세무</span>
@@ -1266,7 +1253,7 @@
                     </div>
                 </a>
                 <!-- 부동산 복비·취득세 계산기 -->
-                <a href="real-estate.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/real-estate" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">부동산·복비</span>
@@ -1283,7 +1270,7 @@
                     </div>
                 </a>
                 <!-- 버팀목 전세대출 계산기 -->
-                <a href="real-loan.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/real-loan" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">전세대출</span>
@@ -1300,7 +1287,7 @@
                     </div>
                 </a>
                 <!-- 기준 중위소득 판정기 -->
-                <a href="gov-median.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/gov-median" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">복지·판정</span>
@@ -1317,7 +1304,7 @@
                     </div>
                 </a>
                 <!-- 예·적금 만기이자 계산기 -->
-                <a href="savings.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/savings" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">저축·재테크</span>
@@ -1334,7 +1321,7 @@
                     </div>
                 </a>
                 <!-- 청년월세 특별지원 판정기 -->
-                <a href="gov-rent.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/gov-rent" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">청년지원</span>
@@ -1351,7 +1338,7 @@
                     </div>
                 </a>
                 <!-- 연차일수 & 수당 계산기 -->
-                <a href="annual-leave.html" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
+                <a href="/annual-leave" class="p-4 sm:p-5 bg-white border border-slate-200 hover:border-blue-500 hover:shadow-sm rounded-xl sm:rounded-2xl transition-all group flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between text-xs mb-2.5">
                             <span class="font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded text-[11px] sm:text-xs">노동·휴가</span>
@@ -1372,28 +1359,32 @@
     </section>
 
     <!-- 푸터 -->
-        <footer class="bg-white border-t border-slate-200 py-8 text-center text-xs sm:text-sm text-slate-500 mt-14">
-        <div class="max-w-6xl mx-auto px-4 space-y-2">
+                <footer class="bg-white border-t border-slate-200 py-9 text-center text-xs sm:text-sm text-slate-500 mt-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
             <div class="font-black text-base text-slate-900 flex items-center justify-center gap-2">
                 <span>WE ZIP (wezip.co.kr) - 생활금융·세무 정보 포털</span>
-                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">100% 무료</span>
+                <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">무료 시뮬레이션</span>
             </div>
-            <p class="font-medium text-slate-700">WE ZIP의 모든 계산기 및 시뮬레이션 서비스는 회원가입이나 개인정보 입력 없이 누구나 평생 100% 무료로 이용하실 수 있습니다.</p>
-            <p>본 포털의 산출 결과는 대한민국 관계 법령, 고시, 금융 규제 및 세법을 바탕으로 제작된 모의 시뮬레이션입니다.</p>
-            <p>실제 급여 명세서 및 금융사 대출 심사, 국세청 세액 산정은 개인별 특약 및 세부 요건에 따라 차이가 있을 수 있습니다.</p>
-            
-            <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600 py-1.5 border-y border-slate-100 my-2">
-                <a href="about.html" class="hover:text-blue-600 font-semibold transition">서비스 소개</a>
+            <p class="font-medium text-slate-700">WE ZIP의 모든 계산기 및 정책 가이드는 회원가입이나 개인정보 수집 없이 브라우저 내에서 안전하게 무료로 제공됩니다.</p>
+            <p class="text-xs text-slate-500">본 포털의 산출 결과는 관계 법령·고시를 바탕으로 제작된 참고용 모의 계산이며, 개별 계약 조건 및 과세관청·금융기관 최종 심사에 따라 실제 금액과 차이가 있을 수 있습니다.</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600 py-2 border-y border-slate-100 my-2">
+                <a href="/about" class="hover:text-blue-600 font-semibold transition">서비스 소개 및 편집원칙</a>
                 <span class="text-slate-300">·</span>
-                <a href="blog.html" class="hover:text-blue-600 font-semibold transition">머니 매거진</a>
+                <a href="/blog" class="hover:text-blue-600 font-semibold transition">머니 매거진</a>
                 <span class="text-slate-300">·</span>
-                <a href="terms.html" class="hover:text-blue-600 font-semibold transition">이용약관 및 법적 면책</a>
+                <a href="/terms" class="hover:text-blue-600 font-semibold transition">이용약관 및 법적 면책</a>
                 <span class="text-slate-300">·</span>
-                <a href="privacy.html" class="hover:text-blue-600 font-semibold transition">개인정보처리방침</a>
+                <a href="/privacy" class="hover:text-blue-600 font-semibold transition">개인정보처리방침</a>
                 <span class="text-slate-300">·</span>
-                <a href="contact.html" class="hover:text-blue-600 font-semibold transition">고객센터 & 제휴 문의</a>
+                <a href="/contact" class="hover:text-blue-600 font-semibold transition">고객센터 &amp; 오류 제보</a>
             </div>
-            <p class="pt-2 text-slate-400">© 2026 wezip. All rights reserved.</p>
+
+            <div class="text-[11px] sm:text-xs text-slate-500 leading-relaxed space-y-0.5 pt-1">
+                <p>상호명: 안단테 | 대표자: 유명종 | 사업자등록번호: 847-62-00483 | 개인정보보호책임자: 유명종</p>
+                <p>사업장 소재지: 제주특별자치도 서귀포시 성산읍 성산중앙로37번길 7, 1층 | 공식 문의: <a href="mailto:ymjcokr@naver.com" class="hover:text-blue-600 underline">ymjcokr@naver.com</a></p>
+            </div>
+            <p class="pt-1 text-xs text-slate-400">© 2026 안단테 (WE ZIP). All rights reserved.</p>
         </div>
     </footer>
 
@@ -1401,7 +1392,7 @@
 
     <script src="common.js"></script>
     <script>
-        recordRecentCalc('연봉 실수령액 계산기', 'salary.html', 'credit-card');
+        recordRecentCalc('연봉 실수령액 계산기', '/salary', 'credit-card');
 
         let isYearMode = true; // true: 연봉, false: 월급
 
@@ -1478,6 +1469,20 @@
         }
 
         // 전체 계산 실행
+        
+        function applyQuickSalary(manWon) {
+            isYearMode = true;
+            if (typeYearBtn && typeMonthBtn) {
+                typeYearBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition';
+                typeMonthBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+            }
+            if (salaryLabel) salaryLabel.textContent = '세전 연봉 입력';
+            salaryInput.value = formatNumber(manWon * 10000);
+            calculate();
+            salaryInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast('연봉 ' + formatNumber(manWon) + '만 원 기준으로 즉시 계산되었습니다.');
+        }
+
         function calculate() {
             const rawSalary = unformatNumber(salaryInput.value);
             const nonTax = unformatNumber(nonTaxInput.value);

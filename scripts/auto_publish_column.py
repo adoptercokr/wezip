@@ -779,7 +779,7 @@ def render_article_html(topic, today_str, matched_news=None, week_label=""):
                 <!-- [1단계: 초반부] 누구나 이해하는 쉬운 블로그식 원리 설명 -->
                 <section class="space-y-4">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">
-                        1. 초보자도 3분 만에 이해하는 핵심 원리
+                        1. 핵심 제도 구조 및 산정 원리
                     </h2>
                     <div class="space-y-3.5">
                         {part1_html}
@@ -811,7 +811,7 @@ def render_article_html(topic, today_str, matched_news=None, week_label=""):
                 <!-- [3단계: 후반부] 모르면 손해 보는 치명적 실수 함정 4가지 -->
                 <section class="space-y-4 border-t border-slate-100 pt-6">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">
-                        3. 모르면 손해 보는 치명적 실수 함정
+                        3. 신청 및 정산 전 반드시 점검할 실무 주의사항
                     </h2>
                     <div class="space-y-3.5">
                         {traps_html}
@@ -1078,7 +1078,7 @@ def stage_draft_for_review(selected_topic, matched_news, today_str, week_label, 
     drafts_dir = os.path.join(HTML_DIR, "scratch", "drafts")
     os.makedirs(drafts_dir, exist_ok=True)
     slug = selected_topic["slug"]
-    filename = f"{slug}.html"
+    filename = f"/{slug}"
     image_url = selected_topic.get("image") or resolve_article_image(selected_topic.get("title", ""), filename, 0)
     selected_topic["image"] = image_url
 

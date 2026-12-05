@@ -16,15 +16,15 @@ for fpath in html_files:
     if "<title>" not in full_text:
         print(f"[ERROR] {fpath}: Missing <title>")
         errors += 1
-    if 'rel="canonical"' not in full_text:
+    if 'rel="canonical"' not in full_text and fpath != '404.html':
         print(f"[ERROR] {fpath}: Missing canonical link")
         errors += 1
     if 'common.js' not in full_text and fpath not in ['privacy.html', 'terms.html', 'about.html']:
         print(f"[WARNING] {fpath}: Missing common.js")
         warnings += 1
 
-    # 2. Check policy links in footer
-    if 'about.html' not in full_text or 'terms.html' not in full_text or 'privacy.html' not in full_text:
+    # 2. Check policy links in footer (clean URLs)
+    if 'href="/about"' not in full_text or 'href="/terms"' not in full_text or 'href="/privacy"' not in full_text:
         print(f"[ERROR] {fpath}: Missing policy links in footer")
         errors += 1
 

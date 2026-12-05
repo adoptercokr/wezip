@@ -470,52 +470,52 @@ const WEZIP_CALC_CATALOG = {
 const WEZIP_CROSS_GRAPH = {
   salary: {
     calcs: [
-      { title: '연봉 실수령액 & 순위 계산기', url: 'salary.html', desc: '2026.7월 국민연금 4.75% 반영 실수령' },
-      { title: '법정 퇴직금 & IRP 절세 계산기', url: 'severance.html', desc: '1일 평균임금 기반 퇴직소득세 비교' },
-      { title: '알바 시급·주휴수당 계산기', url: 'hourly-wage.html', desc: '최저시급 10,320원·주휴수당 정밀 산정' }
+      { title: '연봉 실수령액 & 순위 계산기', url: '/salary', desc: '2026.7월 국민연금 4.75% 반영 실수령' },
+      { title: '법정 퇴직금 & IRP 절세 계산기', url: '/severance', desc: '1일 평균임금 기반 퇴직소득세 비교' },
+      { title: '알바 시급·주휴수당 계산기', url: '/hourly-wage', desc: '최저시급 10,320원·주휴수당 정밀 산정' }
     ],
     posts: [
-      { title: '연봉별 통장 실수령액 & 4대보험 요율표', url: 'blog-salary-guide-2026.html' },
-      { title: '직장인 연말정산 13월의 월급 환급 팁', url: 'blog-year-end-tax-settlement-guide.html' },
-      { title: '퇴직 전 실업급여 상·하한액 및 자진퇴사 예외', url: 'blog-unemployment-benefit.html' }
+      { title: '연봉 구간별 실수령액 & 4대보험 요율 총정리', url: '/blog-salary-guide-2026' },
+      { title: '11월 국세청 연말정산 미리보기 & 카드 공제 황금비율', url: '/blog-sal-year-end-tax-preview-hometax-25percent-card-2026' },
+      { title: '2026 실업급여 수급 조건 및 자발적 퇴사 예외 인정 기준', url: '/blog-unemployment-benefit-2026-rules' }
     ]
   },
   gov: {
     calcs: [
-      { title: '내 조건 정부지원금 1초 통합 찾기', url: 'gov-finder.html', desc: '소득·연령·주거 조건별 수혜 정책 매칭' },
-      { title: '기준 중위소득 자격 판정기', url: 'gov-median.html', desc: '생계·의료·주거·교육급여 즉시 확인' },
-      { title: '근로·자녀장려금 수급 모의계산', url: 'gov-subsidy.html', desc: '맞벌이 4,400만 확대 요건 반영' }
+      { title: '내 조건 정부지원금 1초 통합 찾기', url: '/gov-finder', desc: '소득·연령·주거 조건별 수혜 정책 매칭' },
+      { title: '기준 중위소득 자격 판정기', url: '/gov-median', desc: '생계·의료·주거·교육급여 즉시 확인' },
+      { title: '근로·자녀장려금 수급 모의계산', url: '/gov-subsidy', desc: '맞벌이 4,400만 확대 요건 반영' }
     ],
     posts: [
-      { title: '기준 중위소득 4인 & 복지 커트라인', url: 'blog-median-income-welfare.html' },
-      { title: '만 9세 미만 아동수당·부모급여 총 3,080만 로드맵', url: 'blog-childcare-subsidies.html' },
-      { title: '청년월세 최대 480만·버팀목 전세대출 가이드', url: 'blog-youth-welfare-2026.html' }
+      { title: '근로·자녀장려금 최대 330만 원 지급 기준 및 감액 방어', url: '/blog-earned-income-credit-330' },
+      { title: '첫만남이용권·부모급여·아동수당 출산 지원 로드맵', url: '/blog-welfare-parent-allowance-first-meet-3080man-2026' },
+      { title: '청년월세 지원 최대 480만 원 상시 신청 자격 총정리', url: '/blog-welfare-youth-monthly-rent-480man-permanent-2026' }
     ]
   },
   real: {
     calcs: [
-      { title: '주택 양도소득세 & 장특공 계산기', url: 'real-transfer-tax.html', desc: '1주택 12억 비과세 & 다주택 중과 체크' },
-      { title: '부동산 복비·취득세 계산기', url: 'real-estate.html', desc: '생애최초 취득세 200만 감면 반영' },
-      { title: '버팀목 전세대출 자격조회 & 이자 계산기', url: 'real-loan.html', desc: '청년·신혼부부 연 1.8% 저금리 자격진단' },
-      { title: 'HUG 전세보증보험 가입조건 & 계산기', url: 'hug-guarantee.html', desc: '공시가격 126% 룰 판정 및 보증료 50% 감면' }
+      { title: '주택 양도소득세 & 장특공 계산기', url: '/real-transfer-tax', desc: '1주택 12억 비과세 & 다주택 중과 체크' },
+      { title: '부동산 복비·취득세 계산기', url: '/real-estate', desc: '생애최초 취득세 200만 감면 반영' },
+      { title: '버팀목 전세대출 자격조회 & 이자 계산기', url: '/real-loan', desc: '청년·신혼부부 연 1.8% 저금리 자격진단' },
+      { title: 'HUG 전세보증보험 가입조건 & 계산기', url: '/hug-guarantee', desc: '공시가격 126% 룰 판정 및 보증료 감면' }
     ],
     posts: [
-      { title: '스트레스 DSR 3단계(+1.50%p) 대출 한도 방어 전략', url: 'blog-stress-dsr-guide.html' },
-      { title: '1세대 1주택 양도세 비과세 & 일시적 2주택 가이드', url: 'blog-real-estate-transfer-tax.html' },
-      { title: '전세사기 예방 등기부등본·전세보증 체크리스트', url: 'blog-jeonse-scam-prevention-checklist.html' }
+      { title: '디딤돌 대출 방공제(소액임차보증금) 차감 예외 및 대처법', url: '/blog-didimdol-loan-room-deduction' },
+      { title: '생애최초 주택 구입 취득세 200만 원 감면 및 실거주 요건', url: '/blog-first-home-tax-200-exempt' },
+      { title: '전세보증보험 공시가격 126% 기준과 선순위 채권 체크리스트', url: '/blog-re-jeonse-fraud-checklist-hug-guarantee-2026' }
     ]
   },
   loan: {
     calcs: [
-      { title: '대출이자 & 스트레스 DSR 계산기', url: 'loan-dsr.html', desc: '수도권 +1.50%p 반영 최대 한도 산출' },
-      { title: '예·적금 세후 만기이자 비교기', url: 'savings.html', desc: '일반과세 vs 비과세 실수령 이자 비교' },
-      { title: '버팀목 전세대출 자격조회', url: 'real-loan.html', desc: '주택도시기금 연 1.8% 저리 자격진단' },
-      { title: 'HUG 전세보증보험 계산기', url: 'hug-guarantee.html', desc: '공시가 126% 룰 & 깡통전세 판정' }
+      { title: '대출이자 & 스트레스 DSR 계산기', url: '/loan-dsr', desc: '수도권 +1.50%p 반영 최대 한도 산출' },
+      { title: '예·적금 세후 만기이자 비교기', url: '/savings', desc: '일반과세 vs 비과세 실수령 이자 비교' },
+      { title: '청년도약계좌 만기 수령액 계산기', url: '/youth-leap', desc: '정부기여금 매칭 및 비과세 비교' },
+      { title: '버팀목 전세대출 자격조회', url: '/real-loan', desc: '주택도시기금 연 1.8% 저리 자격진단' }
     ],
     posts: [
-      { title: '스트레스 DSR 3단계 주담대 한도 축소 방어 전략', url: 'blog-stress-dsr-guide.html' },
-      { title: '마이너스통장 vs 일반 신용대출 이자 차이', url: 'blog-credit-loan-vs-minus-account.html' },
-      { title: '금리인하요구권 승인 높이는 신용점수 관리법', url: 'blog-interest-rate-cut-demand-right.html' }
+      { title: '스트레스 DSR 3단계 연봉별 대출 한도 변화와 방어 전략', url: '/blog-fin-stress-dsr-phase3-limit-calculation-2026' },
+      { title: '건별대출 vs 한도대출(마이너스통장) 이자 및 DSR 차이', url: '/blog-loan-case-by-case-vs-limit-2026' },
+      { title: '시중은행 중도상환수수료 절반 인하와 대환대출 손익분기점', url: '/blog-fin-prepayment-fee-half-cut-refinancing-loan-2026' }
     ]
   }
 };
@@ -754,8 +754,10 @@ function renderWezipCalcRetentionBar(footerEl, fileName) {
 }
 
 function renderWezipCrossLinks(footerEl, fileName) {
-  const skipPages = new Set(['index.html', '', 'blog.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html']);
-  if (skipPages.has(fileName) || document.getElementById('wezipCrossLinks')) return;
+  const norm = String(fileName || '').replace(/\.html$/i, '') || 'index';
+  const skipPages = new Set(['index', 'blog', 'about', 'contact', 'privacy', 'terms', '404']);
+  if (skipPages.has(norm) || document.getElementById('wezipCrossLinks')) return;
+  
   const cat = getWezipCategoryForPage(fileName);
   const graph = WEZIP_CROSS_GRAPH[cat] || WEZIP_CROSS_GRAPH.salary;
   const recCalcs = graph.calcs.filter(c => c.url !== fileName).slice(0, 2);
@@ -771,7 +773,7 @@ function renderWezipCrossLinks(footerEl, fileName) {
           <span class="w-2 h-2 rounded-full bg-blue-600"></span>
           <h2 class="text-base sm:text-lg font-black text-slate-900">함께 확인하면 좋은 계산기 &amp; 필독 머니 매거진</h2>
         </div>
-        <a href="index.html" class="text-xs font-bold text-blue-600 hover:underline">전체 계산기 허브 &rarr;</a>
+        <a href="/" class="text-xs font-bold text-blue-600 hover:underline">전체 계산기 허브 &rarr;</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         ${recCalcs.map(c => `
@@ -795,46 +797,47 @@ function renderWezipCrossLinks(footerEl, fileName) {
 }
 
 function renderWezipPolicyRadar(footerEl, fileName, todayDot) {
-  const skipPages = new Set(['index.html', '', 'about.html', 'contact.html', 'privacy.html', 'terms.html']);
-  if (skipPages.has(fileName) || document.getElementById('wezipPolicyRadar')) return;
+  const norm = String(fileName || '').replace(/\.html$/i, '') || 'index';
+  const skipPages = new Set(['index', 'blog', 'about', 'contact', 'privacy', 'terms', '404']);
+  if (skipPages.has(norm) || norm.startsWith('blog-') || document.getElementById('wezipPolicyRadar')) return;
 
   const cat = getWezipCategoryForPage(fileName);
   const radarData = {
     salary: {
       title: '급여·세무·사업주 인건비 핵심 기준 및 숨은 지원금',
       items: [
-        { badge: '법정시급·주휴', name: '2026 법정 최저시급 10,320원 & 주휴수당', desc: '주 15시간 이상 근무 시 주휴수당 의무 발생 (주 40시간 월 환산 2,156,880원 / 미지급 시 임금체불)', url: 'hourly-wage.html' },
-        { badge: '4대보험 개편', name: '국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14%', desc: '2026.7월 연금개혁 근로자 부담분 4.75% 및 비과세 식대 월 20만 원 한도 비과세 공제 적용', url: 'salary.html' },
-        { badge: '사업주·근로자', name: '두루누리 사회보험료 80% 지원 & 청년일자리도약장려금', desc: '10인 미만 사업장 연금·고용보험 80% 국비 지원 / 청년 정규직 채용 시 사업주 연 최대 720만 원 지급', url: 'gov-finder.html' },
-        { badge: '구직·퇴직보호', name: '실업급여 1일 상한 68,100원 / 하한 66,048원', desc: '퇴직 전 18개월 중 피보험단위기간 180일 이상 충족 시 연령·가입기간별 120~270일 비과세 지급', url: 'unemployment.html' }
+        { badge: '법정시급·주휴', name: '2026 법정 최저시급 10,320원 & 주휴수당', desc: '주 15시간 이상 근무 시 주휴수당 의무 발생 (주 40시간 월 환산 2,156,880원 / 미지급 시 임금체불)', url: '/hourly-wage' },
+        { badge: '4대보험 개편', name: '국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14%', desc: '2026.7월 연금개혁 근로자 부담분 4.75% 및 비과세 식대 월 20만 원 한도 비과세 공제 적용', url: '/salary' },
+        { badge: '사업주·근로자', name: '두루누리 사회보험료 80% 지원 & 청년일자리도약장려금', desc: '10인 미만 사업장 연금·고용보험 80% 국비 지원 / 청년 정규직 채용 시 사업주 연 최대 720만 원 지급', url: '/gov-finder' },
+        { badge: '구직·퇴직보호', name: '실업급여 1일 상한 68,100원 / 하한 66,048원', desc: '퇴직 전 18개월 중 피보험단위기간 180일 이상 충족 시 연령·가입기간별 120~270일 비과세 지급', url: '/unemployment' }
       ]
     },
     gov: {
       title: '개인·가구 복지 & 소상공인·사업자 핵심 지원금 브리핑',
       items: [
-        { badge: '소상공인 특화', name: '소상공인 정책자금 5,000만 · 스마트상점 1,500만 · 철거비 400만', desc: '저금리 대환·경영안정자금, 키오스크·서빙로봇 70% 보조, 희망리턴패키지 폐업철거비·재창업 2,000만 원', url: 'gov-finder.html' },
-        { badge: '출산·양육 확대', name: '부모급여(월 100/50만) + 아동수당 만 9세 미만 확대', desc: '첫만남이용권 200~300만 원, 만 0세 월 100만·1세 50만 원, 만 9세(107개월) 미만 아동수당 월 10만 원+', url: 'gov-parent.html' },
-        { badge: '근로·자녀장려금', name: '근로장려금 최대 330만 원 & 맞벌이 상한 4,400만 원', desc: '맞벌이 가구 소득 상한 4,400만 원 확대, 자녀장려금 부부합산 7,000만 원 미만 자녀당 최대 100만 원', url: 'gov-subsidy.html' },
-        { badge: '중위소득 역대최대', name: '2026 기준 중위소득 4인 6,494,738원 (1인 2,564,238원)', desc: '생계급여(32%·4인 최대 207.8만), 의료급여(40%), 주거급여(48%), 교육급여(50%) 수급 커트라인 상향', url: 'gov-median.html' }
+        { badge: '소상공인 특화', name: '소상공인 정책자금 5,000만 · 스마트상점 1,500만 · 철거비 400만', desc: '저금리 대환·경영안정자금, 키오스크·서빙로봇 70% 보조, 희망리턴패키지 폐업철거비·재창업 2,000만 원', url: '/gov-finder' },
+        { badge: '출산·양육 확대', name: '부모급여(월 100/50만) + 아동수당 만 9세 미만 확대', desc: '첫만남이용권 200~300만 원, 만 0세 월 100만·1세 50만 원, 만 9세(107개월) 미만 아동수당 월 10만 원+', url: '/gov-parent' },
+        { badge: '근로·자녀장려금', name: '근로장려금 최대 330만 원 & 맞벌이 상한 4,400만 원', desc: '맞벌이 가구 소득 상한 4,400만 원 확대, 자녀장려금 부부합산 7,000만 원 미만 자녀당 최대 100만 원', url: '/gov-subsidy' },
+        { badge: '중위소득 역대최대', name: '2026 기준 중위소득 4인 6,494,738원 (1인 2,564,238원)', desc: '생계급여(32%·4인 최대 207.8만), 의료급여(40%), 주거급여(48%), 교육급여(50%) 수급 커트라인 상향', url: '/gov-median' }
       ]
     },
     real: {
       title: '부동산 세제·전월세 지원·정책 모기지 최신 기준',
       items: [
-        { badge: '양도세 비과세', name: '1세대 1주택 고가주택 기준 12억 원 & 장기보유특별공제 MAX 80%', desc: '실거래가 12억 이하 비과세(2년 보유·조정지역 2년 거주) 및 10년 보유·거주 시 최대 80% 공제', url: 'real-transfer-tax.html' },
-        { badge: '취득세 감면', name: '생애최초 주택구입 취득세 최대 200만 원 면제·감면', desc: '소득 제한 없이 실거래가 12억 원 이하 생애최초 주택 취득 시 산출 취득세에서 최대 200만 원 감면', url: 'real-estate.html' },
-        { badge: '버팀목 대출', name: '신생아 특례(최저 1.3%) · 청년전용 버팀목 전세대출 최대 2억 원', desc: '출산 가구 및 만 19~34세 무주택 청년 대상 연 1.8%~2.7% 초저금리 전세자금 지원', url: 'real-loan.html' },
-      { badge: 'HUG 보증보험', name: '전세보증금 반환보증 공시가격 126% 룰 & 보증료 최대 30만 원 전액 지원', desc: '공시가격 140% × 전세가율 90% 이하 가입 승인 및 청년 보증료 50% 감면', url: 'hug-guarantee.html' },
-        { badge: '주거비 현금지원', name: '청년월세 특별지원 상시 전환 (월 20만 원 × 24개월 = 480만 원)', desc: '만 19~34세 무주택 청년(중위 60% 이하)에게 최대 480만 원 현금 지급 및 월세 세액공제 15~17%', url: 'gov-rent.html' }
+        { badge: '양도세 비과세', name: '1세대 1주택 고가주택 기준 12억 원 & 장기보유특별공제 MAX 80%', desc: '실거래가 12억 이하 비과세(2년 보유·조정지역 2년 거주) 및 10년 보유·거주 시 최대 80% 공제', url: '/real-transfer-tax' },
+        { badge: '취득세 감면', name: '생애최초 주택구입 취득세 최대 200만 원 면제·감면', desc: '소득 제한 없이 실거래가 12억 원 이하 생애최초 주택 취득 시 산출 취득세에서 최대 200만 원 감면', url: '/real-estate' },
+        { badge: '버팀목 대출', name: '신생아 특례(최저 1.3%) · 청년전용 버팀목 전세대출 최대 2억 원', desc: '출산 가구 및 만 19~34세 무주택 청년 대상 연 1.8%~2.7% 초저금리 전세자금 지원', url: '/real-loan' },
+      { badge: 'HUG 보증보험', name: '전세보증금 반환보증 공시가격 126% 룰 & 보증료 최대 30만 원 전액 지원', desc: '공시가격 140% × 전세가율 90% 이하 가입 승인 및 청년 보증료 50% 감면', url: '/hug-guarantee' },
+        { badge: '주거비 현금지원', name: '청년월세 특별지원 상시 전환 (월 20만 원 × 24개월 = 480만 원)', desc: '만 19~34세 무주택 청년(중위 60% 이하)에게 최대 480만 원 현금 지급 및 월세 세액공제 15~17%', url: '/gov-rent' }
       ]
     },
     loan: {
       title: '대출 한도 규제(DSR 3단계) · 정책 금융 · 절세 적금 기준',
       items: [
-        { badge: 'DSR 3단계 시행', name: '스트레스 DSR 3단계 수도권 +1.50%p / 지방 +0.75%p 가산', desc: '전 금융권 주담대·신용대출 한도 산정 시 스트레스 가산금리 의무 반영 (주기형·혼합형 우대 적용)', url: 'loan-dsr.html' },
-        { badge: '청년 목돈마련', name: '청년도약계좌 기여금 매칭 확대 & 2026 청년미래적금(3년)', desc: '전 구간 월 70만 원 매칭 한도 확대(월 최대 3.3만 원 기여금) + 이자소득세 15.4% 전액 비과세', url: 'youth-leap.html' },
-        { badge: '소상공인 금융', name: '소상공인 저금리 대환대출(7%→4.5%) & 지자체 이차보전(2~3.5%p)', desc: '고금리 사업자대출 대환, 지역신보 특례보증, 새출발기금 부실차주 원금 60~80% 감면 지원', url: 'gov-finder.html' },
-        { badge: '이자소득 절세', name: '일반과세(15.4%) vs 세금우대·비과세 예적금 만기 실수령 비교', desc: '단리·복리 이자 산출 및 비과세 종합저축·상호금융 출자금 활용 시 세후 순이자 수익 비교', url: 'savings.html' }
+        { badge: 'DSR 3단계 시행', name: '스트레스 DSR 3단계 수도권 +1.50%p / 지방 +0.75%p 가산', desc: '전 금융권 주담대·신용대출 한도 산정 시 스트레스 가산금리 의무 반영 (주기형·혼합형 우대 적용)', url: '/loan-dsr' },
+        { badge: '청년 목돈마련', name: '청년도약계좌 기여금 매칭 확대 & 2026 청년미래적금(3년)', desc: '전 구간 월 70만 원 매칭 한도 확대(월 최대 3.3만 원 기여금) + 이자소득세 15.4% 전액 비과세', url: '/youth-leap' },
+        { badge: '소상공인 금융', name: '소상공인 저금리 대환대출(7%→4.5%) & 지자체 이차보전(2~3.5%p)', desc: '고금리 사업자대출 대환, 지역신보 특례보증, 새출발기금 부실차주 원금 60~80% 감면 지원', url: '/gov-finder' },
+        { badge: '이자소득 절세', name: '일반과세(15.4%) vs 세금우대·비과세 예적금 만기 실수령 비교', desc: '단리·복리 이자 산출 및 비과세 종합저축·상호금융 출자금 활용 시 세후 순이자 수익 비교', url: '/savings' }
       ]
     }
   };
@@ -852,7 +855,7 @@ function renderWezipPolicyRadar(footerEl, fileName, todayDot) {
         </div>
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">기준 업데이트 <strong class="text-slate-800">${escapeWezipHtml(todayDot)}</strong></span>
-          <a href="gov-finder.html" class="text-xs font-bold text-blue-600 hover:underline">전체 지원금 찾기 &rarr;</a>
+          <a href="/gov-finder" class="text-xs font-bold text-blue-600 hover:underline">전체 지원금 찾기 &rarr;</a>
         </div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -886,9 +889,10 @@ function syncWezipUpdatedDateBadges() {
 
 function initWezipRetentionAndLinks() {
   const todayDot = syncWezipUpdatedDateBadges();
-  const fileName = (window.location.pathname.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
+  const rawSeg = (window.location.pathname.split('/').pop() || 'index').split('?')[0].replace(/\.html$/i, '') || 'index';
+  const fileName = rawSeg + '.html';
   if (WEZIP_CALC_CATALOG[fileName]) {
-    recordRecentCalc(WEZIP_CALC_CATALOG[fileName].title, fileName, WEZIP_CALC_CATALOG[fileName].cat);
+    recordRecentCalc(WEZIP_CALC_CATALOG[fileName].title, '/' + rawSeg, WEZIP_CALC_CATALOG[fileName].cat);
   } else if (fileName.startsWith('salary-') && fileName.endsWith('.html')) {
     const label = fileName.replace('salary-', '연봉 ').replace('.html', '만 원 실수령액');
     recordRecentCalc(label, fileName, 'salary');
@@ -911,7 +915,7 @@ function initWezipRetentionAndLinks() {
 // ==============================================================================
 const WEZIP_SEARCH_INTENT_MAP = [
   {
-    targetUrl: 'salary.html',
+    targetUrl: '/salary',
     title: '연봉·급여 실수령액 계산기',
     badge: '급여·연봉 추천',
     keywords: [
@@ -922,7 +926,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'real-estate.html',
+    targetUrl: '/real-estate',
     title: '부동산 복비·중개수수료 계산기',
     badge: '부동산 복비',
     keywords: [
@@ -933,7 +937,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'severance.html',
+    targetUrl: '/severance',
     title: '퇴직금 및 퇴직소득세 계산기',
     badge: '퇴직금 정산',
     keywords: [
@@ -943,7 +947,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'unemployment.html',
+    targetUrl: '/unemployment',
     title: '실업급여 모의계산기',
     badge: '실업급여 안내',
     keywords: [
@@ -953,7 +957,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'hourly-wage.html',
+    targetUrl: '/hourly-wage',
     title: '시급·알바비·주휴수당 계산기',
     badge: '시급·주휴',
     keywords: [
@@ -963,7 +967,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-rent.html',
+    targetUrl: '/gov-rent',
     title: '청년월세 특별지원 대상조회기 (월 20만원)',
     badge: '청년월세 지원',
     keywords: [
@@ -973,7 +977,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-parent.html',
+    targetUrl: '/gov-parent',
     title: '부모급여·아동수당 통합 계산기',
     badge: '부모급여·출산',
     keywords: [
@@ -983,7 +987,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'youth-leap.html',
+    targetUrl: '/youth-leap',
     title: '청년도약계좌 만기 모의 계산기',
     badge: '청년도약계좌',
     keywords: [
@@ -992,7 +996,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-subsidy.html',
+    targetUrl: '/gov-subsidy',
     title: '국세청 근로장려금·자녀장려금 계산기',
     badge: '근로장려금',
     keywords: [
@@ -1002,7 +1006,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-median.html',
+    targetUrl: '/gov-median',
     title: '가구원수별 기준 중위소득 판정기',
     badge: '기준 중위소득',
     keywords: [
@@ -1011,7 +1015,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-finder.html?category=business',
+    targetUrl: '/gov-finder?category=business',
     title: '소상공인·자영업자 45대 특화 지원금 총람',
     badge: '소상공인 지원금',
     keywords: [
@@ -1023,7 +1027,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'gov-finder.html',
+    targetUrl: '/gov-finder',
     title: '대한민국 100대 정부지원금 실시간 매칭',
     badge: '100대 지원금',
     keywords: [
@@ -1033,7 +1037,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'loan-dsr.html',
+    targetUrl: '/loan-dsr',
     title: '스트레스 DSR 대출한도 계산기',
     badge: 'DSR 대출한도',
     keywords: [
@@ -1042,7 +1046,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'tax-jeonse-to-monthly-calc.html',
+    targetUrl: '/real-loan',
     title: '전월세 전환율 및 월세 계산기',
     badge: '전월세 전환',
     keywords: [
@@ -1051,7 +1055,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'real-transfer-tax.html',
+    targetUrl: '/real-transfer-tax',
     title: '부동산 취득세·양도소득세 계산기',
     badge: '취득세·양도세',
     keywords: [
@@ -1060,7 +1064,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'annual-leave.html',
+    targetUrl: '/annual-leave',
     title: '미사용 연차수당 및 연차 계산기',
     badge: '연차수당',
     keywords: [
@@ -1069,7 +1073,7 @@ const WEZIP_SEARCH_INTENT_MAP = [
     ]
   },
   {
-    targetUrl: 'savings.html',
+    targetUrl: '/savings',
     title: '예적금 이자 및 복리 계산기',
     badge: '예적금 이자',
     keywords: [
@@ -1199,7 +1203,8 @@ function initWezipSearchIntentRouter() {
 function renderWezipEeatTrustBadge() {
   if (document.getElementById('wezipEeatBadge')) return;
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').split('?')[0] || 'index.html';
-  if (currentFile === 'privacy.html' || currentFile === 'terms.html' || currentFile === 'contact.html' || currentFile === 'about.html') return;
+  const normEeat = String(currentFile || '').replace(/\.html$/i, '') || 'index';
+  if (['privacy', 'terms', 'contact', 'about', '404'].includes(normEeat)) return;
 
   const footer = document.querySelector('footer');
   if (!footer) return;
@@ -1224,9 +1229,9 @@ function renderWezipEeatTrustBadge() {
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0 text-[11px] font-semibold text-slate-500 border-t sm:border-t-0 pt-2 sm:pt-0 w-full sm:w-auto justify-end">
-        <a href="about.html" class="hover:text-blue-600 underline underline-offset-2">편집 방침</a>
+        <a href="/about" class="hover:text-blue-600 underline underline-offset-2">편집 방침</a>
         <span class="text-slate-300">·</span>
-        <a href="contact.html" class="hover:text-blue-600 underline underline-offset-2">오류 제보</a>
+        <a href="/contact" class="hover:text-blue-600 underline underline-offset-2">오류 제보</a>
       </div>
     </div>
   `;

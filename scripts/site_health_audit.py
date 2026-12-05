@@ -82,10 +82,12 @@ def check_common_js_and_tokens(errors: list[str]) -> None:
     if "amber" in txt or "#FEE500" in txt:
         errors.append("[COMMON] Unwanted amber/#FEE500 token in common.js")
 
-    # Verify every internal .html link referenced in common.js exists on disk.
-    for target in set(re.findall(r"url:\s*'([^']+\.html)'", txt)):
-        if not (ROOT / target).exists():
-            errors.append(f"[COMMON] Broken link target in WEZIP_CROSS_GRAPH: {target}")
+    # Verify every internal clean URL referenced in common.js exists on disk and zero .html URLs remain.
+    for bad_html in re.findall(r"(?:url|targetUrl):\s*'([^']*\.html[^']*)'", txt):
+        errors.append(f"[COMMON] Forbidden .html redirect link in common.js: {bad_html}")
+    for target in set(re.findall(r"(?:url|targetUrl):\s*'/([a-z0-9-]+)(?:\?[^']*)?'", txt)):
+        if not (ROOT / f"{target}.html").exists():
+            errors.append(f"[COMMON] Broken link target in common.js: /{target}")
 
     proc = subprocess.run(
         ["node", "--check", str(common_js)],
@@ -362,21 +364,21 @@ def check_sitemap_and_rss(html_files: list[Path], errors: list[str]) -> None:
             locs = [el.text.strip() for el in tree.getroot().findall("sm:url/sm:loc", ns) if el.text]
             sitemap_files = set()
             for loc in locs:
+                if loc.endswith(".html"):
+                    errors.append(f"[SITEMAP] Redirect-inducing .html URL in sitemap.xml: {loc}")
                 if loc == "https://wezip.co.kr/":
                     sitemap_files.add("index.html")
                 else:
-                    fname = loc.replace("https://wezip.co.kr/", "")
+                    slug = loc.replace("https://wezip.co.kr/", "").strip("/")
+                    fname = f"{slug}.html"
                     sitemap_files.add(fname)
                     if fname not in html_names:
-                        errors.append(f"[SITEMAP] URL target missing on disk: {fname}")
-            # Only indexable pages are required to be in sitemap.xml (noindex pages are properly excluded for AdSense)
+                        errors.append(f"[SITEMAP] URL target missing on disk: {loc} -> {fname}")
+
             indexable_html_names = set()
             for p in html_files:
-                try:
-                    content = p.read_text(encoding='utf-8', errors='ignore')
-                    if 'noindex' not in content:
-                        indexable_html_names.add(p.name)
-                except Exception:
+                content = p.read_text(encoding="utf-8", errors="ignore")
+                if "noindex" not in content.lower():
                     indexable_html_names.add(p.name)
 
             missing_in_sitemap = sorted(indexable_html_names - sitemap_files)
@@ -391,9 +393,33 @@ def check_sitemap_and_rss(html_files: list[Path], errors: list[str]) -> None:
         errors.append("[RSS] rss.xml missing")
     else:
         try:
-            ET.parse(rss_path)
+            rss_tree = ET.parse(rss_path)
+            for link_el in rss_tree.getroot().findall(".//item/link"):
+                if link_el.text and link_el.text.strip().endswith(".html"):
+                    errors.append(f"[RSS] .html redirect URL in rss.xml: {link_el.text.strip()}")
         except ET.ParseError as exc:
             errors.append(f"[RSS] XML parse error: {exc}")
+
+    # Strict AdSense Policy & Internal Link Audit
+    no_adsense_pages = {"404.html", "about.html", "contact.html", "privacy.html", "terms.html"}
+    valid_slugs = {p.stem for p in html_files}
+    for p in html_files:
+        raw = p.read_text(encoding="utf-8")
+        if p.name in no_adsense_pages and ("adsbygoogle" in raw or "ca-pub-" in raw):
+            errors.append(f"[ADSENSE] Non-editorial utility page must not load AdSense: {p.name}")
+        if p.name not in no_adsense_pages and "ca-pub-5717882145510454" not in raw:
+            errors.append(f"[ADSENSE] Content page missing AdSense publisher tag: {p.name}")
+        for href in re.findall(r'href=["\']([^"\'#?]+)["\']', raw):
+            if href.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
+                continue
+            if any(href.lower().endswith(ext) for ext in (".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".webmanifest", ".xml", ".txt")):
+                continue
+            if href.endswith(".html"):
+                errors.append(f"[LINK] .html redirect link found in {p.name}: {href}")
+            elif href != "/":
+                slug = href.strip("/")
+                if slug not in valid_slugs:
+                    errors.append(f"[LINK] Broken internal link in {p.name}: {href}")
 
     # AI GEO / LLM Discovery files check
     for geo_file in ("llms.txt", "llms-full.txt", "wezip2026indexnowkey8f9a2b3c4d5e.txt"):
