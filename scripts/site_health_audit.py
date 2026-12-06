@@ -410,7 +410,7 @@ def check_sitemap_and_rss(html_files: list[Path], errors: list[str]) -> None:
         if p.name not in no_adsense_pages and "ca-pub-5717882145510454" not in raw:
             errors.append(f"[ADSENSE] Content page missing AdSense publisher tag: {p.name}")
         for href in re.findall(r'href=["\']([^"\'#?]+)["\']', raw):
-            if href.startswith(("http://", "https://", "mailto:", "tel:", "javascript:")):
+            if href.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "${")):
                 continue
             if any(href.lower().endswith(ext) for ext in (".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".webmanifest", ".xml", ".txt")):
                 continue

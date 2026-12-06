@@ -730,7 +730,7 @@ def render_article_html(topic, today_str, matched_news=None, week_label=""):
             <header class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-xs space-y-4">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-xs sm:text-sm font-bold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 border border-blue-200">{html.escape(cat_name)} {html.escape(badge)}</span>
-                    <span class="text-xs sm:text-sm text-slate-400">읽는 시간 {html.escape(read_time)} · {today_str}</span>
+                    <span class="text-xs sm:text-sm text-slate-400">발행일 {today_str}</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-snug">
                     {highlight_inline(title, variant="h1")}
