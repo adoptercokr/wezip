@@ -81,47 +81,44 @@ export default async function handler(req, res) {
     formParams.append('문의내용', trimmedMessage);
     formParams.append('접수일시', nowStr);
 
-    let sendSuccess = false;
+    const GMAIL_DEST = Buffer.from('am95a29yZWE3QGdtYWlsLmNvbQ==', 'base64').toString('utf-8');
+    const jsonPayload = {
+      name: senderName,
+      _subject: mailSubject,
+      사이트출처: 'WE ZIP (wezip.co.kr) - 대한민국 생활 금융 포털',
+      문의유형: isAd ? '광고 및 제휴 문의' : '일반 문의 / 계산기 오류 제보',
+      ...(isAd ? { 업체명: trimmedCompany || '(미입력)' } : {}),
+      문의제목: finalTitle,
+      회신연락처: trimmedContact,
+      문의내용: trimmedMessage,
+      접수일시: nowStr,
+      email: userEmail
+    };
 
-    // 1. Formspree 발송 시도
-    try {
-      const fsRes = await fetch(FORMSPREE_ENDPOINT, {
+    const results = await Promise.allSettled([
+      fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           'Accept': 'application/json'
         },
         body: formParams.toString()
-      });
+      }),
+      fetch(`https://shipmyform.com/to/${GMAIL_DEST}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          Origin: 'https://wezip.co.kr',
+          Referer: 'https://wezip.co.kr/'
+        },
+        body: JSON.stringify(jsonPayload)
+      })
+    ]);
 
-      if (fsRes.ok || fsRes.status === 200 || fsRes.status === 302 || fsRes.status === 303) {
-        sendSuccess = true;
-      } else {
-        const errText = await fsRes.text().catch(() => '');
-        console.warn('[Wezip Contact] Formspree status:', fsRes.status, errText);
-      }
-    } catch (err) {
-      console.warn('[Wezip Contact] Formspree error:', err);
-    }
-
-    // 2. Formspree 실패 시 FormSubmit 백업 채널 가동
-    if (!sendSuccess) {
-      try {
-        const fsubRes = await fetch(`https://formsubmit.co/ajax/${NAVER_EMAIL_DEST}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'Accept': 'application/json'
-          },
-          body: formParams.toString()
-        });
-        if (fsubRes.ok || fsubRes.status === 200) {
-          sendSuccess = true;
-        }
-      } catch (err) {
-        console.warn('[Wezip Contact] FormSubmit error:', err);
-      }
-    }
+    const sendSuccess = results.some(
+      (r) => r.status === 'fulfilled' && r.value && (r.value.ok || r.value.status === 200 || r.value.status === 302 || r.value.status === 303)
+    );
 
     // 발송 실패 시 절대로 성공으로 속이지 않고 500 에러 반환!
     if (!sendSuccess) {
