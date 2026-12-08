@@ -121,7 +121,7 @@ def get_week_label(kst_date):
     return f"{kst_date.year}년 {kst_date.month}월 {week_num}주차"
 
 
-def fetch_weekly_policy_news(limit=20):
+def fetch_weekly_policy_news(limit=30):
     """Fetch recent 7-day Korean finance/policy/welfare headlines via Google News RSS."""
     queries = [
         "정부지원금 OR 복지정책 OR 연말정산 OR 세금개편 when:7d",
@@ -1078,7 +1078,7 @@ def stage_draft_for_review(selected_topic, matched_news, today_str, week_label, 
     drafts_dir = os.path.join(HTML_DIR, "scratch", "drafts")
     os.makedirs(drafts_dir, exist_ok=True)
     slug = selected_topic["slug"]
-    filename = f"/{slug}"
+    filename = f"{slug}.html"
     image_url = selected_topic.get("image") or resolve_article_image(selected_topic.get("title", ""), filename, 0)
     selected_topic["image"] = image_url
 
