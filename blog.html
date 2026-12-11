@@ -213,7 +213,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                     <span class="hidden lg:inline text-slate-400">법령·고시 점검</span>
                     <span class="hidden lg:inline text-slate-600">|</span>
-                    <span><strong class="font-bold text-white" data-wezip-updated>2026.12.07</strong></span>
+                    <span><strong class="font-bold text-white" data-wezip-updated>2026.12.11</strong></span>
                 </a>
             </div>
 
@@ -358,7 +358,7 @@
                 <!-- 카테고리 필터 버튼 그룹 -->
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold" id="categoryTabs">
                     <button type="button" onclick="setCategory('all')" class="cat-btn active px-3.5 py-2 rounded-lg bg-blue-600 text-white shadow-xs transition" data-cat="all">
-                        전체 (<span id="countAll">41</span>)
+                        전체 (<span id="countAll">42</span>)
                     </button>
                     <button type="button" onclick="setCategory('salary')" class="cat-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-cat="salary">
                         급여·노동 (<span id="countSalary">13</span>)
@@ -370,7 +370,7 @@
                         복지·지원금 (<span id="countWelfare">9</span>)
                     </button>
                     <button type="button" onclick="setCategory('finance')" class="cat-btn px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition" data-cat="finance">
-                        대출·금융 (<span id="countFinance">9</span>)
+                        대출·금융 (<span id="countFinance">10</span>)
                     </button>
                 </div>
 
@@ -388,7 +388,7 @@
             <!-- 현황 요약 줄 -->
             <div class="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100">
                 <div>
-                    총 <span id="filteredTotal" class="font-bold text-blue-600">41</span>건의 머니 매거진 중
+                    총 <span id="filteredTotal" class="font-bold text-blue-600">42</span>건의 머니 매거진 중
                     <span id="pageRange" class="font-semibold text-slate-700">1~10번째</span> 표시 중
                 </div>
                 
@@ -700,7 +700,7 @@
     </section>
 
     <!-- 푸터 -->
-                    <footer class="bg-white border-t border-slate-200 py-9 text-center text-xs sm:text-sm text-slate-500 mt-14">
+                        <footer class="bg-white border-t border-slate-200 py-9 text-center text-xs sm:text-sm text-slate-500 mt-14">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
             <div class="font-black text-base text-slate-900 flex items-center justify-center gap-2">
                 <span>WE ZIP (wezip.co.kr) - 생활금융·세무 정보 포털</span>
@@ -732,6 +732,18 @@
     <!-- 게시판 동적 데이터 및 페이지네이션 스크립트 -->
     <script>
         const ARTICLES = [
+      {
+        no: 42,
+        title: "8% 적금이 4% 예금보다 이자 겨우 3만 원 더 준다고요? 연말 목돈 굴릴 때 세금 16만 8,000원 더 챙기는 진짜 계산법",
+        desc: "연말 은행권 8% 특판 적금과 4% 정기예금 홍수 속, 1,200만 원 기준 세후 실수령 이자가 왜 3만 3,840원밖에 차이 나지 않는지 1원 단위 계산으로 풀었습니다. 세금우대 1.4%로 이자세 16만 8,000원 아끼는 비법까지 확인하세요.",
+        cat: "finance",
+        catName: "금융·저축",
+        badge: "연말특판",
+        date: "2026.12.07",
+        readTime: "약 7분",
+        link: "blog-deposit-4-vs-installment-8-tax-saving-2026.html",
+        image: "https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?auto=format&fit=crop&w=800&q=80"
+      },
       {
         no: 41,
         title: "집 한 채인데 세입자 들였다고 종부세 3배 더 낸다고요? 실거주 14억 vs 비거주 12억, 내 집 세금 1원 단위 계산법",
