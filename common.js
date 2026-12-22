@@ -59,6 +59,70 @@ async function copyToClipboard(text, successMsg = '클립보드에 복사되었�
   }
 }
 
+
+function buildWezipShareUrl() {
+  try {
+    const url = new URL(window.location.href);
+    const paramMap = [
+      ['v', ['salaryInput', 'wageInput', 'loanAmountInput', 'threeMonthsPay', 'savingsAmountInput']],
+      ['h', ['dailyHours']],
+      ['d', ['weeklyDays']],
+      ['r', ['interestRateInput', 'savingsRateInput']]
+    ];
+    let hasParam = false;
+    paramMap.forEach(([key, ids]) => {
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.value) {
+          const clean = String(el.value).replace(/,/g, '').trim();
+          if (clean && !isNaN(parseFloat(clean))) {
+            url.searchParams.set(key, clean);
+            hasParam = true;
+            break;
+          }
+        }
+      }
+    });
+    return hasParam ? url.toString() : window.location.href;
+  } catch (e) {
+    return window.location.href;
+  }
+}
+
+function applyWezipUrlCalcParams() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get('v') || params.get('amount') || params.get('y');
+    const h = params.get('h');
+    const d = params.get('d');
+    const r = params.get('r');
+    let changed = false;
+
+    const setField = (ids, val, formatComma) => {
+      if (!val) return;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) {
+          const num = parseFloat(String(val).replace(/,/g, ''));
+          if (!isNaN(num)) {
+            el.value = formatComma && typeof formatNumber === 'function' ? formatNumber(num) : String(num);
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            changed = true;
+          }
+          break;
+        }
+      }
+    };
+
+    setField(['salaryInput', 'wageInput', 'loanAmountInput', 'threeMonthsPay', 'savingsAmountInput'], v, true);
+    setField(['dailyHours'], h, false);
+    setField(['weeklyDays'], d, false);
+    setField(['interestRateInput', 'savingsRateInput'], r, false);
+    if (changed && typeof calculate === 'function') calculate();
+  } catch (e) {}
+}
+
 // 전용 공유 모달 UI (100% 오류 없는 크로스 플랫폼 지원)
 function openShareModal(title = document.title, text = '2026 대한민국 금융·생활 마이크로 계산기') {
   let modal = document.getElementById('commonShareModal');
@@ -107,7 +171,7 @@ function openShareModal(title = document.title, text = '2026 대한민국 금융
     document.body.appendChild(modal);
   }
 
-  const curUrl = window.location.href;
+  const curUrl = buildWezipShareUrl();
   document.getElementById('modalUrlDisplay').textContent = curUrl;
 
   document.getElementById('modalCopyUrlBtn').onclick = () => {
@@ -333,13 +397,15 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     initGA4();
     initVisitorCounter();
-    initWezipRetentionAndLinks();
+    applyWezipUrlCalcParams();
+  initWezipRetentionAndLinks();
     initWezipSearchIntentRouter();
     renderWezipEeatTrustBadge();
   });
 } else {
   initGA4();
   initVisitorCounter();
+  applyWezipUrlCalcParams();
   initWezipRetentionAndLinks();
     initWezipSearchIntentRouter();
     renderWezipEeatTrustBadge();
