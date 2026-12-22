@@ -123,6 +123,101 @@ function applyWezipUrlCalcParams() {
   } catch (e) {}
 }
 
+
+function downloadWezipResultCard(title, text) {
+  try {
+    const canvas = document.createElement('canvas');
+    const W = 1200;
+    const H = 660;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Clean light fintech background
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fillRect(0, 0, W, H);
+
+    // Card surface
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(48, 44, W - 96, H - 88, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    // Top accent bar
+    ctx.fillStyle = '#2563EB';
+    ctx.beginPath();
+    ctx.roundRect(48, 44, W - 96, 14, [28, 28, 0, 0]);
+    ctx.fill();
+
+    // Brand badge
+    ctx.fillStyle = '#EFF6FF';
+    ctx.beginPath();
+    ctx.roundRect(96, 96, 290, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = '#1D4ED8';
+    ctx.font = 'bold 21px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('WE ZIP · 무료 금융 계산기', 120, 125);
+
+    // Title
+    ctx.fillStyle = '#0F172A';
+    ctx.font = 'bold 34px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+    const cleanTitle = String(title || 'WE ZIP 계산 결과').split('|')[0].trim();
+    ctx.fillText(cleanTitle.slice(0, 34), 96, 198);
+
+    // Divider
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(96, 228);
+    ctx.lineTo(W - 96, 228);
+    ctx.stroke();
+
+    // Wrapped summary body
+    ctx.fillStyle = '#1E293B';
+    ctx.font = 'bold 30px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+    const rawLines = String(text || '').split(/\n/);
+    let y = 290;
+    for (const rawLine of rawLines) {
+      let line = '';
+      for (const ch of rawLine) {
+        if (ctx.measureText(line + ch).width > W - 210) {
+          ctx.fillText(line, 96, y);
+          y += 48;
+          line = ch;
+        } else {
+          line += ch;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, 96, y);
+        y += 52;
+      }
+      if (y > 510) break;
+    }
+
+    // Bottom watermark bar
+    ctx.fillStyle = '#F1F5F9';
+    ctx.beginPath();
+    ctx.roundRect(96, 526, W - 192, 54, 14);
+    ctx.fill();
+    ctx.fillStyle = '#475569';
+    ctx.font = 'bold 22px "Malgun Gothic", "Apple SD Gothic Neo", sans-serif';
+    ctx.fillText('wezip.co.kr  |  회원가입 없이 100% 무료 생활금융·세무 시뮬레이션', 124, 561);
+
+    const link = document.createElement('a');
+    link.download = 'wezip-result.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('결과 요약 카드 이미지(PNG)가 저장되었습니다.');
+  } catch (e) {
+    showToast('이미지 저장 중 오류가 발생했습니다.');
+  }
+}
+
 // 전용 공유 모달 UI (100% 오류 없는 크로스 플랫폼 지원)
 function openShareModal(title = document.title, text = '2026 대한민국 금융·생활 마이크로 계산기') {
   let modal = document.getElementById('commonShareModal');
@@ -164,6 +259,18 @@ function openShareModal(title = document.title, text = '2026 대한민국 금융
             </div>
             <span class="text-xs font-semibold text-white bg-slate-900 px-2.5 py-1 rounded-md">복사</span>
           </button>
+          <button type="button" id="modalSaveImgBtn" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-200 transition text-left">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm font-bold text-xs">
+                PNG
+              </div>
+              <div>
+                <div class="font-bold text-sm text-slate-900">결과 요약 카드 이미지 저장</div>
+                <div class="text-xs text-slate-500">블라인드·단톡방 바로 업로드</div>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-white bg-blue-600 px-2.5 py-1 rounded-md">저장</span>
+          </button>
         </div>
       </div>
     `;
@@ -184,6 +291,11 @@ function openShareModal(title = document.title, text = '2026 대한민국 금융
     copyToClipboard(shareText, '공유 메시지가 복사되었습니다. 카카오톡에 붙여넣으세요.');
     closeShareModal();
   };
+
+  const imgBtn = document.getElementById('modalSaveImgBtn');
+  if (imgBtn) {
+    imgBtn.onclick = () => { downloadWezipResultCard(title, text); closeShareModal(); };
+  }
 
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';

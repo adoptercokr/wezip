@@ -216,6 +216,29 @@ def get_existing_article_titles():
     return re.findall(r'title:\s*"([^"]+)"', content)
 
 
+def get_existing_cover_image_ids():
+    """Return set of Unsplash photo IDs already used in blog.html so cover images are never duplicated."""
+    blog_path = os.path.join(HTML_DIR, "blog.html")
+    if not os.path.exists(blog_path):
+        return set()
+    with open(blog_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    return set(re.findall(r"images\.unsplash\.com/(photo-[a-zA-Z0-9-]+)", content))
+
+
+def assert_unique_cover_image(image_url):
+    """Raise RuntimeError if image_url reuses an Unsplash photo ID already published in blog.html."""
+    m = re.search(r"images\.unsplash\.com/(photo-[a-zA-Z0-9-]+)", str(image_url or ""))
+    if not m:
+        return
+    photo_id = m.group(1)
+    if photo_id in get_existing_cover_image_ids():
+        raise RuntimeError(
+            f"[Duplicate Image Blocked] '{photo_id}' is already used in blog.html. "
+            "Pick a brand-new Unsplash photo URL (pass --image-url) that is not in blog.html."
+        )
+
+
 def already_published_today(today_kst):
     """Return True if blog.html already contains an article published on today_kst (YYYY.MM.DD)."""
     blog_path = os.path.join(HTML_DIR, "blog.html")
@@ -375,84 +398,84 @@ def render_table_html(table_data):
 
 IMAGE_POOLS = {
     "child_family": [
-        "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1770831208183-92f98cf3845b?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1770831208183-92f98cf3845b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=85",
     ],
     "tax_docs": [
-        "https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1594025741273-167998b49a02?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1589758438368-0ad531db3366?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1594025741273-167998b49a02?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=85",
     ],
     "pension_senior": [
-        "https://images.unsplash.com/photo-1589985706147-34a101f481d0?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1508847154043-be5407fcaa5a?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1670735411734-c9725326de3f?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1703825864792-5880081beaaf?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1586274677440-231405a4c74c?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1589985706147-34a101f481d0?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1508847154043-be5407fcaa5a?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1670735411734-c9725326de3f?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1703825864792-5880081beaaf?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1586274677440-231405a4c74c?auto=format&fit=crop&w=1200&q=85",
     ],
     "subway_commute": [
-        "https://images.unsplash.com/photo-1683225841589-33bdde9c9874?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1683225841589-33bdde9c9874?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85",
     ],
     "store_work": [
-        "https://images.unsplash.com/photo-1549221428-495f00892696?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1621269050686-13387e760500?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1629642621587-9947ce328799?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1783328477292-1bf06cf29273?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1766662538736-bd93cb24c6da?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1766662538760-cc691c4713b9?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1549221428-495f00892696?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1621269050686-13387e760500?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1629642621587-9947ce328799?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1783328477292-1bf06cf29273?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1766662538736-bd93cb24c6da?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1766662538760-cc691c4713b9?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=85",
     ],
     "savings_bank": [
-        "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1633158829875-e5316a358c6f?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1579621970588-a35d0e7ab9b6?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1579621970795-87facc2f976d?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1633158829875-e5316a358c6f?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1200&q=85",
     ],
     "office_career": [
-        "https://images.unsplash.com/photo-1530099486328-e021101a494a?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1475823678248-624fc6f85785?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1764664035187-e89b27d54c7b?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1530099486328-e021101a494a?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1475823678248-624fc6f85785?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1764664035187-e89b27d54c7b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1200&q=85",
     ],
     "apartment": [
-        "https://images.unsplash.com/photo-1708242152350-4c34d2ee5a4d?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1602161100872-7daa350808e3?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1554782647-42840d3c766f?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1710418561655-7a9460df902b?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1576613443548-c586abb1e2f4?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1751664453447-049ab41b4147?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1708242152350-4c34d2ee5a4d?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1602161100872-7daa350808e3?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1554782647-42840d3c766f?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1710418561655-7a9460df902b?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1576613443548-c586abb1e2f4?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1751664453447-049ab41b4147?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=85",
     ],
     "health_medical": [
-        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85",
     ],
     "city_skyline": [
-        "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1506816561089-5cc37b3aa9b0?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1570191913384-7b4ff11716e7?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1532649097480-b67d52743b69?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1506816561089-5cc37b3aa9b0?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1570191913384-7b4ff11716e7?auto=format&fit=crop&w=1200&q=85",
+        "https://images.unsplash.com/photo-1532649097480-b67d52743b69?auto=format&fit=crop&w=1200&q=85",
     ]
 }
 
@@ -631,6 +654,7 @@ def render_article_html(topic, today_str, matched_news=None, week_label=""):
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <title>{meta_title} | 위집 (wezip)</title>
     <meta name="description" content="{meta_desc}">
     <link rel="canonical" href="https://wezip.co.kr/{filename}">
@@ -1080,6 +1104,7 @@ def stage_draft_for_review(selected_topic, matched_news, today_str, week_label, 
     slug = selected_topic["slug"]
     filename = f"{slug}.html"
     image_url = selected_topic.get("image") or resolve_article_image(selected_topic.get("title", ""), filename, 0)
+    assert_unique_cover_image(image_url)
     selected_topic["image"] = image_url
 
     # 1. Save pending_draft.json
@@ -1203,6 +1228,7 @@ def main():
         ok, reason = validate_topic_dict(selected_topic)
         if not ok:
             raise RuntimeError(f"Approved draft validation failed: {reason}")
+        assert_unique_cover_image(selected_topic.get("image"))
 
         filename = f"{selected_topic['slug']}.html"
         html_content = render_article_html(selected_topic, today_str, matched_news=matched_news, week_label=week_label)

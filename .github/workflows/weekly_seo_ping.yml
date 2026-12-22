@@ -1,0 +1,25 @@
+name: Wezip Zero-Token Weekly SEO Ping
+
+on:
+  schedule:
+    # 매주 월요일·목요일 오전 9시 30분 (KST = UTC 00:30) 무토큰 자동 실행
+    - cron: '30 0 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  seo-ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify site health and ping IndexNow + WebSub (Zero AI Tokens)
+        run: |
+          python verify_all_pages.py
+          python scripts/site_health_audit.py
+          python scripts/zero_token_seo_ping.py
